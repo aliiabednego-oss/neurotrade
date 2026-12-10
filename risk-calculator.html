@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Risk Calculator</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="hub.css"><link rel="stylesheet" href="contrast-fix.css"></head>
+<body class="tool"><h1>Martingale risk calculator</h1><p class="sub">See what a stake-doubling plan really asks of your account.</p>
+<div class="card" style="max-width:640px"><div class="row"><div><label>Initial capital (USD)</label><input id="cap" type="number" min="1" value="100"></div><div><label>Stake (% of capital)</label><input id="pc" type="number" min="0.1" max="50" step="0.1" value="2"></div><div><label>Multiplier after a loss</label><input id="mu" type="number" min="1.1" max="5" step="0.1" value="2"></div><div><label>Losses in a row to cover</label><input id="ls" type="number" min="1" max="12" value="4"></div><div><label>Take-profit (× stake)</label><input id="tpm" type="number" min="1" step="0.5" value="5"></div><div><label>Win chance of the contract (%)</label><input id="wc" type="number" min="1" max="99" value="50"></div></div>
+<div id="out" style="margin-top:16px"></div></div>
+<script>
+const $=id=>document.getElementById(id),f=v=>v.toLocaleString(undefined,{maximumFractionDigits:2,minimumFractionDigits:2});
+function calc(){const cap=+$('cap').value||0,st=cap*(+$('pc').value||0)/100,mu=+$('mu').value||2,n=Math.round(+$('ls').value||1),tp=st*(+$('tpm').value||1),p=(+$('wc').value||50)/100;
+ let s=st,sum=0,ladder=[];for(let i=0;i<n;i++){sum+=s;ladder.push(s);s*=mu}
+ const need=sum+s,chance=Math.pow(1-p,n)*100,beyond=s>cap-sum;
+ $('out').innerHTML=`<div class="row" style="gap:10px">${[['Starting stake',st],['Take-profit',tp],['Stop-loss (sum of '+n+' losses)',sum],['Stake needed for the next try',s]].map(a=>`<div class="card" style="padding:12px"><small style="color:#52627f;font-weight:700">${a[0]}</small><div style="font-size:22px;font-weight:800;color:#0a2540">${f(a[1])}</div></div>`).join('')}</div>
+ <p class="note"><b>Stake ladder:</b> ${ladder.map(f).join(' → ')}</p>
+ <p class="note"><b>Chance of ${n} losses in a row:</b> ${chance.toFixed(2)}% on any single attempt. It happens regularly if you keep trading.</p>
+ <div class="warnbox">${sum>cap?'This plan needs more than your whole capital to survive '+n+' losses.':'After '+n+' losses you would be down '+f(sum)+' ('+(sum/cap*100).toFixed(0)+'% of capital).'} Doubling stakes does not change the odds. Each contract keeps the same expected loss, so a bigger stake only makes the eventual loss bigger.</div>`}
+document.querySelectorAll('input').forEach(i=>i.oninput=calc);calc();
+</script></body></html>

@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NeuroTrade</title><link rel="icon" href="assets/favicon.svg">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#020a2b;font-family:Roboto,'Segoe UI',Arial,sans-serif}
+.bg{position:fixed;inset:-30px;background:url(assets/splash-brain.jpg) center/cover;filter:blur(9px) brightness(.8)}
+.grid{position:fixed;inset:0;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:44px 44px}
+.bill{position:fixed;top:-60px;width:54px;height:30px;border-radius:5px;background:linear-gradient(135deg,#1fa65a,#0d6b3a);border:1px solid #6ee09b;box-shadow:0 6px 16px #0006;display:grid;place-items:center;animation:fall linear infinite}
+.bill b{width:16px;height:16px;border-radius:50%;background:#f2c14e;color:#5a3d00;font:800 11px/16px Arial;text-align:center}
+@keyframes fall{to{transform:translateY(115vh) rotate(var(--r)) }}
+.card{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(430px,92vw);padding:24px;border-radius:26px;background:linear-gradient(160deg,#0d1a3acc,#050b1fd9);border:1px solid #ffffff22;box-shadow:0 30px 80px #000a;backdrop-filter:blur(14px);color:#e8eefc}
+.hd{display:flex;align-items:center;gap:14px}.hd img{width:62px;height:62px;border-radius:16px;background:#0d1c3d;border:1px solid #ffffff2a;padding:6px;object-fit:contain}
+.hd h1{margin:0;font-size:22px;letter-spacing:.3px;background:linear-gradient(90deg,#3aa6ff,#2fe59a);-webkit-background-clip:text;color:transparent}.hd small{display:block;font-size:10.5px;letter-spacing:2px;font-weight:700;color:#b8c3d9;margin-top:4px}
+canvas{display:block;width:100%;height:190px;margin:18px 0 12px;border-radius:14px;background:radial-gradient(circle at 50% 45%,#0b2c6a55,#050b1f);border:1px solid #ffffff1a}
+.st{text-align:center;font-size:14px;font-weight:500;color:#dfe7fb}.st2{text-align:center;font-size:12px;color:#34d17f;margin-top:6px;min-height:16px}
+.bar{height:9px;border-radius:9px;background:#1a2440;margin-top:14px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#14b87c,#2f7bff);border-radius:9px;transition:width .15s}
+.pc{text-align:right;font-size:12px;font-weight:700;margin-top:6px;color:#e2e9fb}.cp{text-align:center;font-size:11px;color:#8f9bb8;margin-top:12px}
+.skip{position:fixed;right:18px;bottom:16px;color:#cfe0ff;font-size:12px;text-decoration:none;opacity:.8}
+@media(prefers-reduced-motion:reduce){.bill{display:none}}
+</style></head><body>
+<div class="bg"></div><div class="grid"></div><div id="bills"></div>
+<main class="card" role="status" aria-live="polite">
+<div class="hd"><img src="assets/neurotrade-icon.svg" alt=""><div><h1>NeuroTrade</h1><small>ANALYTICS • BOTS • SIGNALS</small></div></div>
+<canvas id="brain" width="760" height="380" aria-label="Animated neural brain"></canvas>
+<div class="st" id="st">Initializing NeuroTrade session…</div><div class="st2" id="st2">Loading trading engine</div>
+<div class="bar"><i id="fill"></i></div><div class="pc" id="pc">0%</div>
+<div class="cp">© 2026 NeuroTrade. Paper trading only. Digits are random.</div></main>
+<a class="skip" href="app.html">Skip</a>
+<script>
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+for(let i=0;i<14;i++){const d=document.createElement('div');d.className='bill';d.innerHTML='<b>$</b>';d.style.left=Math.random()*96+'vw';d.style.setProperty('--r',(Math.random()*500-250)+'deg');d.style.animationDuration=(6+Math.random()*7)+'s';d.style.animationDelay=(-Math.random()*10)+'s';d.style.opacity=.55+Math.random()*.4;document.getElementById('bills').appendChild(d)}
+/* neural brain: nodes sampled inside a brain-shaped outline, linked by nearby edges, with pulses travelling along them */
+const cv=document.getElementById('brain'),c=cv.getContext('2d'),W=cv.width,H=cv.height;
+const inside=(x,y)=>{const e=(cx,cy,rx,ry,r=0)=>{const a=Math.cos(r),b=Math.sin(r),dx=x-cx,dy=y-cy,u=(dx*a+dy*b)/rx,v=(-dx*b+dy*a)/ry;return u*u+v*v<1};
+ return e(.46,.42,.36,.27)||e(.56,.4,.3,.25,.1)||e(.62,.64,.13,.09,.2)||(x>.44&&x<.5&&y>.62&&y<.88)};
+let N=[],E=[];for(let k=0;k<4000&&N.length<150;k++){const x=Math.random(),y=Math.random();if(inside(x,y)&&N.every(n=>Math.hypot(n.x-x,n.y-y)>.045))N.push({x,y,p:Math.random()*6})}
+N.forEach((a,i)=>N.forEach((b,j)=>{if(j>i&&Math.hypot(a.x-b.x,a.y-b.y)<.11)E.push({a,b,t:Math.random()})}));
+function frame(t){c.clearRect(0,0,W,H);const px=x=>(.12+x*.76)*W+Math.sin(t/2200)*6,py=y=>(.04+y*.92)*H;
+ const g=c.createRadialGradient(W*.5,H*.45,10,W*.5,H*.45,W*.38);g.addColorStop(0,'#3fd8ff44');g.addColorStop(1,'transparent');c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.lineWidth=1.3;E.forEach(e=>{c.strokeStyle='#5fe7ff55';c.beginPath();c.moveTo(px(e.a.x),py(e.a.y));c.lineTo(px(e.b.x),py(e.b.y));c.stroke();
+  e.t=(e.t+.006)%1;const x=px(e.a.x)+(px(e.b.x)-px(e.a.x))*e.t,y=py(e.a.y)+(py(e.b.y)-py(e.a.y))*e.t;c.fillStyle=e.a.x>.55?'#ff7ab8':'#aef6ff';c.beginPath();c.arc(x,y,2.2,0,7);c.fill()});
+ N.forEach(n=>{const s=.6+.4*Math.sin(t/500+n.p);c.fillStyle='rgba(190,250,255,'+(.5+.5*s)+')';c.beginPath();c.arc(px(n.x),py(n.y),2.4+s*1.6,0,7);c.fill()});
+ if(!reduce)requestAnimationFrame(frame)}requestAnimationFrame(frame);
+/* progress */
+const msgs=[[0,'Loading trading engine'],[30,'Connecting to the live market feed'],[60,'Preparing bots and scanner'],[88,'Almost ready']];
+const total=reduce?900:3600,t0=performance.now();let done=false;
+(function tick(){const p=Math.min(100,Math.round(((performance.now()-t0)/total)*100)),f=document.getElementById('fill');f.style.width=p+'%';document.getElementById('pc').textContent=p+'%';
+ document.getElementById('st2').textContent=msgs.filter(m=>p>=m[0]).pop()[1];
+ if(p>=100){if(!done){done=true;setTimeout(()=>location.replace('app.html'),350)}return}requestAnimationFrame(tick)})();
+</script></body></html>

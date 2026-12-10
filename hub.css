@@ -1,0 +1,86 @@
+/* NeuroTrade hub layer: top nav, large logo, animated backdrop, live candles */
+#hubBg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hub-nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;padding:8px 16px;background:#fffffff2;border-bottom:1px solid #d5e3dc;position:sticky;top:0;z-index:30;backdrop-filter:blur(8px)}
+.hub-nav a{color:#10231c;font:600 13px 'Plus Jakarta Sans',system-ui,sans-serif;padding:9px 13px;border-radius:8px;white-space:nowrap}
+.hub-nav a:hover,.hub-nav a.active{background:#e3f5ec;color:#0a6b4a}
+.hub-logo{display:flex;justify-content:center;padding:26px 16px 8px}
+.hub-logo img{width:clamp(280px,46vw,620px);height:auto;filter:drop-shadow(0 8px 40px #12b98166)}
+.brand img,.brand-logo-img{height:auto;max-height:88px;width:clamp(230px,26vw,340px)}
+.hub-hero-note{text-align:center;color:#bfe9da;max-width:640px;margin:0 auto 18px;padding:0 16px;font-size:15px;line-height:1.6}
+.candle-panel{margin:14px 0;padding:16px;background:#0a1816e6;border:1px solid #285346;border-radius:14px}
+.candle-panel h2{margin:0 0 4px;font-size:16px;color:#f1fff9}
+.candle-panel .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.candle-panel select{background:#071613;color:#eafff8;border:1px solid #28604d;border-radius:8px;padding:7px}
+#candleStatus{color:#a7c9bd;font-size:12px}
+#candleCv{width:100%;height:320px;display:block;cursor:crosshair}
+@media(prefers-reduced-motion:reduce){#hubBg{display:none}}
+@media(max-width:700px){.hub-nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}}
+
+
+/* White layout. Light page, dark app panels with fixed white text. */
+html{background:#fff}
+body,body.clean{background:transparent!important}
+.clean .nav,.clean .top,.clean footer.foot{background:#fffffff0!important;border-color:#d5e3dc!important}
+.clean .sec,.clean .sec.mist{background:#ffffffd9}
+.hub-greet{text-align:center;padding:64px 16px 8px}
+.hub-greet h1{font:700 clamp(36px,6vw,60px)/1.1 'Sora',system-ui,sans-serif;color:#0a6b4a;margin:0}
+.hub-greet p{color:#26372f;font-style:italic;font-size:17px;margin:12px 0 0}
+.hub-quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;max-width:1040px;margin:34px auto 46px;padding:0 20px}
+.hub-quick a{display:block;padding:24px;border-radius:16px;background:#ffffffee;border:1px solid #d5e3dc;box-shadow:0 10px 30px #0a3d2a14;color:#10231c}
+.hub-quick a:hover{border-color:#14a06f;transform:translateY(-3px);transition:.2s}
+.hub-quick b{display:block;font-size:17px;color:#08140e;margin-bottom:6px}.hub-quick span{display:block;color:#2e4238;font-size:14px;line-height:1.5}
+.hub-quick em{display:block;margin-top:18px;padding-top:12px;border-top:1px solid #dcebe4;color:#0a6b4a;font-style:normal;font-weight:700;font-size:13px}
+
+/* Contrast safeguards: every secondary text colour is forced dark on white. */
+body.clean{--ink:#08140e;--sub:#2e4238;--tx:#17271f;--line:#c4d6cc}
+.clean p,.clean li,.clean td,.clean dd,.clean label,.clean small,.clean .sub,.clean [class*="muted"],.clean [class*="note"]{color:#243a30}
+.clean h1,.clean h2,.clean h3,.clean h4,.clean th,.clean strong{color:#08140e}
+.clean a:not(.btn-blue):not(.btn):not([class*="btn"]){color:#0a6b4a}
+.clean .btn-blue,.clean [class*="btn-blue"]{color:#fff!important}
+/* On flipped pages these authored colours are near-white so they come out dark. */
+
+.bot-card{cursor:pointer}
+.bot-edit{display:block;margin:10px 0 4px;font-size:13px;font-weight:700}
+.bot-cfg{display:block;font-size:12px;margin-bottom:8px}
+
+/* ---- Static white workspace: fixed, readable colours on every surface (no scripts, no filters) ---- */
+html,body.terminal-body{background:#fff!important;color:#172b45!important}
+.terminal-body:before{display:none!important}
+.bot-edit{color:#0b5cff!important}.bot-cfg{color:#3a4a68!important}
+.bs-block{background:#f2f8ff!important;border-color:#c3d6ec!important;color:#172b45!important}
+.bs-block small,.bs-group>b,.bs-slot label,.bs-note,.bs-run label{color:#3a4a68!important}
+.bs-slot{background:#f6faff!important;border-color:#b3c9e2!important;color:#172b45!important}
+.bs-slot.over{background:#e4f0ff!important}.bs-slot small{color:#0b4fb3!important}
+.bs-slot input,.bs-run input,.bot-search input{background:#fff!important;color:#10231c!important;border:1px solid #9db6d3!important}
+.bs-chart,.progress-summary,.preference-check,.import-btn{background:#f6faff!important;border-color:#cbd9ea!important;color:#172b45!important}
+.progress-summary small,.progress-summary *,.preference-check,.preference-check *,.import-btn{color:#172b45!important}
+.pill,.market-status{color:#0a5a3d!important}.demo-pill{color:#052b22!important}
+.bot-card h3,.bot-card .bot-top span,.bot-fam,.bot-tab,.bot-tab em,.bot-card .bot-rule,.bot-card dd,.bot-card dt{color:#17304a!important}
+.bot-btn{background:#0a6b4a!important;color:#fff!important}
+.bot-btn.is-on{background:#fff!important;color:#0a6b4a!important;border:1px solid #0a6b4a!important}
+.si-card b,.si-card em,.analytics-kpi b,.analytics-kpi small,.contract-type b,.tpl-result b,.tpl-result p,.tpl-result small{color:#17304a!important}
+.sf-stats b{color:#0a5a2a!important}
+.terminal-body h1,.terminal-body h2,.terminal-body h3{color:#0a2540}
+.terminal-body :is(p,.muted,.note,small,label){color:#33475f}
+.terminal-body :is(.panel,.stat-card) :is(p,small,label,span,b,em){color:#243a52}
+/* Synthetic Lab */
+body.lab-light{background:#fff!important;color:#10231c!important}
+body.lab-light :is(h1,h2,h3,p,label,th,td,small,span,div,li,b){color:#10231c}
+body.lab-light :is(.muted,small,th,label){color:#33475f}
+body.lab-light button{background:#0a6b4a!important;color:#fff!important}
+
+/* Embedded inside app.html: hide the page's own chrome */
+html.embed .sidebar,html.embed .terminal-top,html.embed .ut,html.embed .hub-nav,html.embed .hub-strip,html.embed .terminal-footer,html.embed .utility-bar{display:none!important}
+html.embed .main-shell{margin-left:0!important}html.embed body{background:#fff!important}html.embed #hubBg{display:none}
+
+/* White layout for every .panel on the app pages, and a light candle chart */
+.terminal-body .panel{background:#fff!important;border:1px solid #d8e0ea!important;box-shadow:0 4px 14px #0a254010!important;color:#172b45!important}
+.terminal-body .panel :is(h1,h2,h3,h4){color:#0a2540!important}
+.terminal-body .panel :is(p,small,label,span,li,td,th,em,dd,dt){color:#33475f}
+.candle-panel{background:#fff!important;border:1px solid #d8e0ea!important}
+.candle-panel h2{color:#0a2540!important}.candle-panel select{background:#f3f4f6!important;color:#10233a!important;border:1px solid #9aa8ba!important}
+#candleStatus,.candle-panel .note{color:#33475f!important}
+
+.hub-brand{display:flex;justify-content:space-between;align-items:center;padding:8px 24px;background:#fff;border-bottom:1px solid #e6edf4}
+.hub-brand img{height:52px;width:auto;display:block}
+.hub-open{background:#0f5fd7;color:#fff!important;font-weight:800;font-size:14px;padding:11px 18px;border-radius:8px;text-decoration:none}

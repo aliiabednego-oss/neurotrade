@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bot Studio — NeuroTrade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="extras.css">
+<link rel="icon" type="image/png" href="assets/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="assets/neurotrade-icon.svg">
+<link rel="stylesheet" href="hub.css"><link rel="stylesheet" href="contrast-fix.css"><link rel="stylesheet" href="cashier.css"></head>
+<body class="terminal-body">
+<div class="utility-bar" role="banner">
+  <a class="utility-logo" href="home.html" aria-label="NeuroTrade home"><img class="utility-logo-img" src="assets/neurotrade-icon.svg" alt="NeuroTrade"></a>
+  <div class="utility-actions">
+    <a class="utility-btn risk-link" href="risk.html">Risk disclosure</a>
+    <a class="utility-btn learn-link" href="learn.html">Lessons</a>
+    <a class="utility-btn telegram-link" href="#" hidden>Join Telegram</a>
+    <a class="utility-btn whatsapp-link" href="#" hidden>WhatsApp Channel</a>
+  </div>
+  <div class="utility-account"><span class="demo-pill">SIMULATION</span><a class="transfer-btn" href="terminal.html#ai-scanner">Open the trading desk</a></div>
+</div>
+<aside class="sidebar" id="sidebar">
+  <a class="brand side-brand logo-card" href="home.html" aria-label="NeuroTrade home"><img class="brand-logo-img" src="assets/neurotrade-logo.svg" alt="NeuroTrade — Scan • Analyse • Trade • Grow"> </a>
+  <div class="side-label">TRADE</div>
+  <a class="side-link" href="terminal.html#ai-scanner"><span>◉</span> AI Market Scanner</a>
+  <a class="side-link" href="terminal.html#bots"><span>⬡</span> Curated Bots</a>
+  <a class="side-link" href="terminal.html#intelligence"><span>◈</span> Strategy Intelligence</a>
+  <a class="side-link" href="terminal.html#live"><span>⌗</span> Live digits</a>
+  <a class="side-link" href="terminal.html#safety"><span>◐</span> Safety &amp; limits</a>
+  <div class="side-label">LEARN</div>
+  <a class="side-link" href="learn.html"><span>◈</span> Interactive lessons</a>
+  <a class="side-link" href="learn.html#binary-map"><span>▦</span> Binary options map</a>
+  <a class="side-link" href="blog.html"><span>✎</span> Blog &amp; guides</a>
+  <a class="side-link" href="bot-studio.html"><span>▣</span> Bot builder</a>
+  <a class="side-link" href="indicators.html"><span>⌁</span> Free indicators</a>
+  <div class="side-label">ACCOUNT</div>
+  <a class="side-link" href="terminal.html#connection"><span>◉</span> Deriv demo (optional)</a>
+  <a class="side-link" href="risk.html"><span>!</span> Risk disclosure</a>
+</aside>
+<div class="main-shell">
+<header class="terminal-top"><button class="mobile-menu" id="mobileMenu">☰</button><div><span class="crumb">Workspace</span><span class="crumb-sep">/</span><b>Bot Studio</b></div><div class="top-right"><span class="market-status"><i></i> SIMULATION · DERIV OPTIONAL</span><a href="home.html" class="top-home">Public site ↗</a></div></header>
+<main class="terminal-content">
+<div class="risk-banner" role="note"><span class="rb-icon" aria-hidden="true">!</span><p><b>High risk warning.</b> Binary options and digit trading carry a high risk of losing your whole stake. Every template below has a negative expected return, and no block combination changes that. Backtests here use random digits.</p><a class="rb-link" href="risk.html">Risk disclosure</a></div>
+
+<section class="welcome"><div><div class="eyebrow">BOT STUDIO · SIMULATED LEARNING ENVIRONMENT</div><h1>Build a bot. <span>Test the idea.</span></h1><p>Assemble a rule-based strategy from blocks, then backtest it on randomly generated digits to see how outcomes, streaks and risk behave.</p></div><span class="demo-tag">NO LIVE EXECUTION</span></section>
+
+<section class="panel tpl-panel" id="templates">
+  <div class="panel-heading"><div><small>STARTING POINTS</small><h2>Strategy templates</h2><p>Load a ready-made setup, then change it. Each card shows a live 200-run simulation of that template on random digits, so you can see how it behaves before you build on it.</p></div><span class="pill">SIMULATED</span></div>
+  <div class="tpl-grid" id="tplGrid" aria-live="polite"></div>
+</section>
+<section class="bs-grid">
+  <article class="panel">
+    <div class="panel-heading"><div><small>STEP 1 · BLOCK LIBRARY</small><h2>Drag blocks to the canvas</h2><p>Or click a block to add it. Each block fits one slot.</p></div></div>
+    <div class="bs-palette" id="palette"></div>
+  </article>
+  <article class="panel">
+    <div class="panel-heading"><div><small>STEP 2 · BOT CANVAS</small><h2>Your strategy</h2></div><span class="pill" id="evPill">—</span></div>
+    <div class="bs-slots" id="slots"></div>
+    <div class="bs-run">
+      <div><label for="bsBalance">Starting balance (virtual)</label><input id="bsBalance" type="number" min="10" value="1000"></div>
+      <button class="primary-btn" id="runBot">▶ Backtest once</button>
+      <button class="secondary-btn" id="runMany">⟳ Run 200 simulations</button>
+    </div>
+  </article>
+</section>
+
+<section class="panel strategy-library" id="strategyLibrary">
+  <div class="panel-heading"><div><small>YOUR STRATEGY WORKSPACE</small><h2>Strategy library</h2><p>Save, organise, reopen and export your own simulated strategy configurations. Stored locally in this browser.</p></div><span class="pill" id="strategyCount">0 SAVED</span></div>
+  <div class="library-toolbar">
+    <label>Strategy name<input id="strategyName" maxlength="48" placeholder="e.g. Even digits · fixed stake"></label>
+    <label>Category<select id="strategyCategory"><option>Probability</option><option>Conservative</option><option>High variance</option><option>Learning exercise</option><option>Custom</option></select></label>
+    <button class="primary-btn" id="saveStrategy">＋ Save current strategy</button>
+    <button class="secondary-btn" id="exportStrategies">Export library</button>
+    <label class="import-btn">Import library<input id="importStrategies" type="file" accept="application/json,.json"></label>
+  </div>
+  <div id="strategyList" class="strategy-list"><div class="empty-state">▤<b>No saved strategies yet</b><span>Configure the blocks above and save your first strategy.</span></div></div>
+</section>
+
+<section class="panel personal-panel" id="personalisation">
+  <div class="panel-heading"><div><small>PERSONAL WORKSPACE</small><h2>Profile & preferences</h2><p>Your profile and preferences are saved on this device only. No account or cloud sync is enabled.</p></div><span class="pill">LOCAL PROFILE</span></div>
+  <div class="personal-grid">
+    <label>Display name<input id="profileName" maxlength="32" placeholder="Your name"></label>
+    <label>Learning focus<select id="learningFocus"><option value="probability">Probability & distributions</option><option value="risk">Risk & drawdown</option><option value="strategy">Strategy design</option><option value="market">Market data literacy</option></select></label>
+    <label class="preference-check"><input type="checkbox" id="compactMode"> Use compact workspace spacing</label>
+  </div>
+  <div class="progress-summary"><div><small>LEARNING ACTIVITY</small><b id="learningProgress">0 backtests · 0 saved strategies</b></div><span id="profileSaved">Preferences saved locally</span></div>
+</section>
+
+<section class="panel bs-results" id="results">
+  <div class="panel-heading"><div><small>STEP 3 · HYPOTHETICAL BACKTEST</small><h2>Results</h2><p id="resSub">Run a backtest to see your virtual balance over time.</p></div><span class="pill">RANDOM DIGITS</span></div>
+  <div class="analytics-kpis" id="kpis"></div>
+  <svg id="equity" class="bs-chart" viewBox="0 0 700 220" preserveAspectRatio="none" aria-label="Virtual balance over trades"></svg>
+  <div class="chart-x"><span>Trade 1</span><span id="xMid"></span><span id="xEnd"></span></div>
+  <div id="many" class="bs-many"></div>
+</section>
+
+<section class="panel history-panel" id="performanceHistory">
+  <div class="panel-heading"><div><small>PERFORMANCE HISTORY</small><h2>Recent backtests</h2><p>Results are saved locally so you can review and compare previous hypothetical runs.</p></div><button class="secondary-btn" id="clearHistory">Clear history</button></div>
+  <div id="historyCompare" class="history-compare"></div><div id="historyList" class="history-list"><div class="empty-state">◷<b>No backtests recorded</b><span>Run a backtest to start your local performance history.</span></div></div>
+</section>
+
+<section class="panel" id="demoPanel" hidden>
+  <div class="panel-heading"><div><small>DERIV DEMO ACCOUNT</small><h2>Run this bot on a demo account</h2><p>Virtual funds only. Set your own stake, session-loss and trade-count limits. Real accounts remain blocked in this build.</p></div><span class="pill" id="demoStatus">LOGGED OUT</span></div>
+  <div class="bs-run"><a class="secondary-btn" href="/auth/login" id="demoLogin">Connect with Deriv</a><label>Deriv demo account<select id="demoAcct" style="width:220px"><option value="">Connect Deriv and select a demo account</option></select></label><label>Max stake<input id="demoMaxStake" type="number" min="0.35" max="5" step="0.01" value="1"></label><label>Session loss stop<input id="demoDailyLoss" type="number" min="1" max="100" step="0.5" value="10"></label><label>Max trades<input id="demoMaxTrades" type="number" min="1" max="20" step="1" value="5"></label><button class="primary-btn" id="demoRun">▶ Run on demo</button><button class="danger-btn" id="demoStop" type="button">Stop after current contract</button></div>
+  <pre id="demoLog" class="note" style="white-space:pre-wrap"></pre><p class="note">The stop button prevents the next order; it does not forcibly close an already purchased contract. Verify all positions in Deriv.</p>
+</section>
+<section class="bs-learn">
+  <article class="panel"><small>RISK EXPLAINER</small><h2>Why the average result is negative</h2><p class="muted">Simulated payouts here are set to return 95% of the stake in expectation, a margin similar to real products. A fair digit is random, so no block combination removes that margin. Different rules only change the shape of the outcomes: many small wins with rare large losses, or the reverse.</p></article>
+  <article class="panel"><small>RISK EXPLAINER</small><h2>The "increase after loss" trap</h2><p class="muted">Raising the stake after each loss can look reliable in a short test because most runs end slightly positive. The rare run that hits a long losing streak grows the stake exponentially and wipes out the balance. Compare the 200-simulation results with fixed and increasing stakes.</p></article>
+  <article class="panel"><small>RISK EXPLAINER</small><h2>Backtests are not forecasts</h2><p class="muted">One backtest is one random path. A good-looking run is luck, not evidence. Judge a rule by many runs, by its worst case and by its expected value, never by a single curve.</p></article>
+</section>
+<footer class="terminal-footer">NeuroTrade · Independent educational prototype · Run independently by a Deriv Affiliate, in partnership with Deriv. Simulation is the default. Optional Deriv demo integration requires separate server setup; no real-money trading or deposits. Educational use only.<br><span class="deriv-disc">The products offered on the Deriv website are complex derivative products that carry a significant risk of potential loss. CFDs are complex instruments with a high risk of losing money rapidly due to leverage. You should consider whether you understand how these products work and whether you can afford to take the high risk of losing your money.</span></footer>
+</main></div>
+<script src="config.js"></script>
+<script src="bot-studio.js"></script>
+<script src="integration/utility-bar.js"></script>
+<script src="integration/cashier-bar.js"></script>
+<script type="module" src="integration/demo-runner.js"></script>
+
+<script src="hub.js"></script></body></html>

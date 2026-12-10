@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pro AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="hub.css"><link rel="stylesheet" href="contrast-fix.css"></head>
+<body class="tool"><small style="font-weight:800;letter-spacing:1.4px;color:#0f5fd7">AUTOMATED DIGIT ENTRIES</small><h1 style="font-size:34px">Pro AI</h1>
+<p class="sub">Select a strategy, set your limits, and let it watch every matching volatility market. Paper trades only.</p>
+<div class="grid3" id="cards"></div>
+<div class="card" id="panel" hidden style="margin-top:16px"><h2 id="pt" style="margin:0 0 4px;color:#0a2540"></h2><p class="sub" id="pd"></p>
+<label>Markets to watch</label><div id="mks" style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"></div>
+<div class="row"><div><label>Stake (USD)</label><input id="stake" type="number" min="0.35" step="0.05" value="1"></div><div><label>Take-profit (USD)</label><input id="tp" type="number" min="1" value="10"></div><div><label>Stop-loss (USD)</label><input id="sl" type="number" min="1" value="10"></div><div><label>Number of runs</label><input id="runs" type="number" min="1" value="50"></div></div>
+<p style="margin-top:14px"><button class="btn" id="go">Start scan</button> <button class="btn alt" id="stop" disabled>Stop</button></p>
+<p id="status" class="note"></p><div class="log" id="log"></div>
+<div class="warnbox">Digits are independent, so a streak does not change the odds of the next digit. Over time these rules lose about 5% of every stake, like any other contract.</div></div>
+<script src="config.js"></script>
+<script type="module">
+import {MARKETS,get,onTick,start} from './integration/tick-hub.js';import * as Store from './integration/results-store.js';
+const S=[{id:'o1',name:'Over 1 Pro',n:3,dir:'le',x:1,k:'over'},{id:'u8',name:'Under 8 Pro',n:3,dir:'ge',x:8,k:'under'},{id:'o2',name:'Over 2 Pro',n:4,dir:'le',x:2,k:'over'},{id:'u7',name:'Under 7 Pro',n:4,dir:'ge',x:7,k:'under'},{id:'o3',name:'Over 3 Pro',n:5,dir:'le',x:3,k:'over'},{id:'u6',name:'Under 6 Pro',n:5,dir:'ge',x:6,k:'under'}];
+const $=id=>document.getElementById(id);let cur=null,run=null;
+const txt=s=>`Waits for ${s.n} digits at or ${s.dir==='le'?'below':'above'} ${s.x}`;
+$('cards').innerHTML=S.map(s=>`<div class="pcard" data-id="${s.id}"><div class="ic">AI</div><div><b>${s.name}</b><span>${txt(s)}</span><em>OPEN</em></div></div>`).join('');
+$('mks').innerHTML=MARKETS.map(m=>`<label style="display:flex;gap:6px;align-items:center;text-transform:none;letter-spacing:0;font-size:13px;margin:0"><input type="checkbox" value="${m.symbol}" checked style="width:auto"> ${m.name}</label>`).join('');
+$('cards').onclick=e=>{const c=e.target.closest('.pcard');if(!c)return;cur=S.find(s=>s.id===c.dataset.id);document.querySelectorAll('.pcard').forEach(x=>x.classList.toggle('on',x===c));$('panel').hidden=false;$('pt').textContent=cur.name;$('pd').textContent=`${txt(cur)} in a row on a market, then buys ${cur.k==='over'?'Over':'Under'} ${cur.x} for the next tick.`;$('panel').scrollIntoView({behavior:'smooth'})};
+const log=m=>{const d=document.createElement('div');d.textContent=new Date().toLocaleTimeString()+' · '+m;$('log').prepend(d);while($('log').children.length>40)$('log').lastChild.remove()};
+const q=(s,d)=>s.dir==='le'?d<=s.x:d>=s.x,won=(s,d)=>s.k==='over'?d>s.x:d<s.x,pOf=s=>s.k==='over'?(9-s.x)/10:s.x/10;
+$('go').onclick=()=>{if(!cur)return;run={s:cur,mk:[...document.querySelectorAll('#mks input:checked')].map(i=>i.value),stake:Math.max(.35,+$('stake').value||1),tp:+$('tp').value||10,sl:+$('sl').value||10,runs:Math.max(1,+$('runs').value||50),pend:{},pnl:0,n:0,loss:0};$('go').disabled=true;$('stop').disabled=false;$('log').innerHTML='';log('Scan started on '+run.mk.length+' market(s)');info()};
+const halt=m=>{log(m);run=null;$('go').disabled=false;$('stop').disabled=true;$('status').textContent=m};$('stop').onclick=()=>halt('Stopped.');
+const info=()=>{if(run)$('status').textContent=`Scanning · runs ${run.n}/${run.runs} · net ${(run.pnl>=0?'+':'')+run.pnl.toFixed(2)} USD (paper)`};
+onTick(t=>{if(!run||!run.mk.includes(t.symbol))return;const d=get(t.symbol).digits,last=d[d.length-1],s=run.s;
+ if(run.pend[t.symbol]){delete run.pend[t.symbol];const w=won(s,last),p=pOf(s);Store.recordTrade({source:'proai-'+s.id,label:s.name,family:'Pro AI',won:w,stake:run.stake,p});
+  run.pnl+=w?run.stake*(Store.RETURN/p-1):-run.stake;run.n++;run.loss=w?0:run.loss+1;log(`${t.symbol.replace('1HZ','Vol ').replace('V','')}: digit ${last} ${w?'won':'lost'}`);info();
+  if(run.pnl>=run.tp)return halt('Take-profit reached.');if(run.pnl<=-run.sl)return halt('Stop-loss reached.');if(run.n>=run.runs)return halt('Run limit reached.');if(run.loss>=5)return halt('Safety break: 5 losses in a row.');return}
+ if(d.length>=s.n&&d.slice(-s.n).every(x=>q(s,x))){run.pend[t.symbol]=1;log(`${t.symbol.replace('1HZ','Vol ').replace('V','')}: ${s.n} qualifying digits, paper trade placed`)}});
+start();
+</script></body></html>

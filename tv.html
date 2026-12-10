@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TradingView</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="app.css">
+<style>html,body{height:100%}body.tool{display:flex;flex-direction:column;padding:10px 14px}#f{flex:1;border:1px solid #d8e0ea;border-radius:8px;min-height:380px}.bar{display:flex;gap:12px;align-items:center;margin-bottom:8px;flex-wrap:wrap}.bar select{width:auto}</style><link rel="stylesheet" href="hub.css"><link rel="stylesheet" href="contrast-fix.css"></head>
+<body class="tool"><div class="bar"><b>TradingView chart</b><select id="s"><option value="FX:EURUSD">EUR/USD</option><option value="OANDA:XAUUSD">Gold</option><option value="BITSTAMP:BTCUSD">Bitcoin</option><option value="NASDAQ:AAPL">Apple</option></select><a id="l" target="_blank" rel="noopener" style="font-size:12px;color:#0f5fd7">Open TradingView</a></div>
+<iframe id="f" title="TradingView chart" loading="lazy"></iframe>
+<script src="config.js"></script><script>
+const f=document.getElementById('f'),s=document.getElementById('s');
+function go(){f.src='https://s.tradingview.com/widgetembed/?symbol='+encodeURIComponent(s.value)+'&interval=15&theme=light&style=1&locale=en&hide_side_toolbar=0&allow_symbol_change=1'}
+s.onchange=go;go();const L=(window.TRADEVANTA_CONFIG||{}).links||{};document.getElementById('l').href=L.tradingView||'https://www.tradingview.com/';
+</script></body></html>

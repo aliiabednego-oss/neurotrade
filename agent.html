@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Agent</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="app.css">
+<style>
+.wrap2{display:grid;grid-template-columns:minmax(300px,1.1fr) minmax(300px,1fr);gap:16px;align-items:start}@media(max-width:900px){.wrap2{grid-template-columns:1fr}}
+.chat{display:flex;flex-direction:column;height:min(70vh,640px)}.msgs{flex:1;overflow:auto;padding:4px 2px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:92%;padding:10px 13px;border-radius:14px;font-size:14px;line-height:1.5;color:#172b45}.m.a{background:#eef4fc;border-bottom-left-radius:4px;align-self:flex-start}.m.u{background:#0f5fd7;color:#fff;border-bottom-right-radius:4px;align-self:flex-end}.m.u *{color:#fff}
+.bar2{display:flex;gap:8px;margin-top:10px}.bar2 input{flex:1}.mic{flex:none;width:48px;border:0;border-radius:50%;height:48px;background:#0f5fd7;color:#fff;cursor:pointer;display:grid;place-items:center}.mic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round}
+.mic.on{background:#d12f2f;animation:pulse 1.2s infinite}@keyframes pulse{50%{box-shadow:0 0 0 9px #d12f2f33}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}.chips button{border:1px solid #c3d3e8;background:#fff;color:#0a2540;border-radius:99px;padding:7px 12px;font:600 12px inherit;cursor:pointer}.chips button:hover{border-color:#0f5fd7}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px;font-size:12px;color:#33475f}
+.dr h3,.sv h3{margin:0 0 6px;color:#0a2540}.rule{font-size:14px;color:#10233a;margin:4px 0 10px}.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:8px 0}.kv label{margin-top:0}
+.fact{font-size:12px;color:#33475f;line-height:1.55;margin:4px 0}.sb{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid #e1e8f0;border-radius:10px;padding:10px 12px;margin-top:8px;flex-wrap:wrap}.sb b{color:#0a2540}.sb small{display:block;color:#33475f;font-size:12px}.sb div button{margin-left:6px;padding:7px 10px;font-size:12px}
+.hint{font-size:12px;color:#52627f}.btn.dng{background:#fff;color:#c0283d;border:1px solid #c0283d}
+</style><link rel="stylesheet" href="hub.css"><link rel="stylesheet" href="contrast-fix.css"></head>
+<body class="tool"><h1>AI Agent <span style="font-size:13px;font-weight:700;color:#52627f">· build a bot by talking or typing</span></h1>
+<p class="sub">Describe the bot you want. I'll turn it into a rule-based paper bot, you review it, save it, and it shows up under "My bots" in Trading Bots.</p>
+<div class="wrap2"><div class="card chat"><div class="tools"><label style="margin:0;display:flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;font-size:12px"><input type="checkbox" id="voice" checked style="width:auto"> Speak replies</label><span id="micnote" class="hint"></span></div>
+<div class="msgs" id="msgs" aria-live="polite"></div>
+<div class="chips" id="chips"></div>
+<div class="bar2"><button class="mic" id="mic" aria-label="Talk to the agent" title="Talk"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button><input id="inp" placeholder="e.g. Buy over 3 when 4 digits in a row are at or below 2" autocomplete="off"><button class="btn" id="send">Send</button></div></div>
+<div><div class="card dr" id="draft"><h3>Draft bot</h3><p class="hint">Nothing yet. Describe a bot and it will appear here.</p></div>
+<div class="card sv" style="margin-top:14px"><h3>My saved bots</h3><div id="saved"></div><div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn alt" id="exp">Export backup</button><button class="btn alt" id="imp">Import backup</button><input type="file" id="file" accept="application/json" hidden></div><p class="hint">Saved bots live in this browser on this device. Export a backup to move them elsewhere.</p></div></div></div>
+<script type="module">
+import {parse,describe,contractText,triggerText,winP,load,save,remove,DEFAULTS,LIMITS,MAX_BOTS,expectedLossPct,autoName} from './integration/custom-bots.js';
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let draft=null;const RET=.95;
+/* ---------- chat plumbing ---------- */
+function say(html,speech){const d=document.createElement('div');d.className='m a';d.innerHTML=html;$('msgs').appendChild(d);$('msgs').scrollTop=1e9;if(speech)speak(speech)}
+function user(t){const d=document.createElement('div');d.className='m u';d.textContent=t;$('msgs').appendChild(d);$('msgs').scrollTop=1e9}
+const synth=window.speechSynthesis;
+function speak(t){if(!$('voice').checked||!synth)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\$/g,' dollars ').replace(/%/g,' percent '));u.rate=1.02;pausedForSpeech=true;u.onend=u.onerror=()=>{pausedForSpeech=false};synth.speak(u)}catch{}}
+let pausedForSpeech=false;
+/* ---------- draft card ---------- */
+const money=(k,l)=>`<div><label>${l}</label><input type="number" data-k="${k}" min="${LIMITS[k][0]}" max="${LIMITS[k][1]}" step="${k==='stake'?0.05:1}" value="${draft[k]}"></div>`;
+function drawDraft(){const el=$('draft');
+ if(!draft||!draft.contract||!draft.trigger){el.innerHTML=`<h3>Draft bot</h3>${draft?`<p class="hint">Still missing: ${[!draft.contract&&'what to buy',!draft.trigger&&'when to trade'].filter(Boolean).join(' and ')}.</p>`:'<p class="hint">Nothing yet. Describe a bot and it will appear here.</p>'}`;return}
+ const p=winP(draft.contract),be=p/RET*100;
+ el.innerHTML=`<h3>${esc(draft.name)}</h3><p class="rule">${esc(describe(draft))}</p>
+ <div class="kv"><div><label>Bot name</label><input data-k="name" maxlength="40" value="${esc(draft.name)}"></div>${money('stake','Stake (USD)')}${money('tp','Take-profit (USD)')}${money('sl','Stop-loss (USD)')}${money('runs','Number of runs')}</div>
+ <p class="fact"><b>Win chance per trade:</b> ${(p*100).toFixed(0)}%. It needs ${be.toFixed(1)}% to break even after the payout.</p>
+ <p class="fact">The rule only decides <i>when</i> to trade. Digits are random, so on average every contract loses about ${expectedLossPct()}% of its stake.${['streak','parity','repeat'].includes(draft.trigger.type)?' A streak does not change the next digit\u2019s odds.':''}</p>
+ <p style="margin-top:10px"><button class="btn" id="save">Save bot</button> <button class="btn dng" id="discard">Discard</button></p>`}
+$('draft').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k||!draft)return;if(k==='name'){draft.name=e.target.value.trim()||autoName(draft)}else{let v=Number(e.target.value);const[lo,hi]=LIMITS[k];if(!isFinite(v))v=DEFAULTS[k];v=Math.min(hi,Math.max(lo,v));if(k==='runs')v=Math.round(v);draft[k]=v}drawDraft()});
+$('draft').addEventListener('click',e=>{if(e.target.id==='save')doSave();if(e.target.id==='discard')doDiscard()});
+function doSave(){if(!draft||!draft.contract||!draft.trigger){say('There is nothing complete to save yet.');return}
+ const r=save(draft);if(!r.ok){say(esc(r.why));return}const n=draft.name;draft=null;drawDraft();drawSaved();
+ say(`Saved <b>${esc(n)}</b>. You will find it under <b>My bots</b> in Trading Bots. Want me to open it?`,`Saved ${n}. It is under My bots in Trading Bots.`)}
+function doDiscard(){draft=null;drawDraft();say('Okay, I dropped that draft. Describe another bot whenever you like.','Okay, draft dropped.')}
+/* ---------- saved bots ---------- */
+function drawSaved(){const L=load();$('saved').innerHTML=L.length?L.map(b=>`<div class="sb" data-id="${esc(b.id)}"><div><b>${esc(b.name)}</b><small>${esc(describe(b))}</small><small>Stake $${b.stake} · TP $${b.tp} · SL $${b.sl} · ${b.runs} runs</small></div><div><button class="btn" data-a="run">Run</button><button class="btn alt" data-a="edit">Customize</button><button class="btn dng" data-a="del">Delete</button></div></div>`).join(''):'<p class="hint">No saved bots yet.</p>'}
+function toBots(){try{parent.location.hash='#bots'}catch{}if(parent===window)location.href='app.html#bots'}
+$('saved').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.closest('.sb').dataset.id,a=b.dataset.a;
+ if(a==='run')toBots();else if(a==='edit')location.href='bot-studio.html?embed=1&bot='+encodeURIComponent(id);
+ else if(a==='del'&&confirm('Delete this saved bot?')){remove(id);drawSaved()}});
+/* backup */
+$('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(load(),null,2)],{type:'application/json'}));a.download='neurotrade-my-bots.json';a.click()};
+$('imp').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const arr=JSON.parse(await f.text());if(!Array.isArray(arr))throw 0;let ok=0;
+ const KINDS=['over','under','even','odd','matches','differs'],TR=['streak','share','repeat','parity'];
+ for(const s of arr.slice(0,MAX_BOTS)){const c=s&&s.contract,t=s&&s.trigger;if(!c||!t||!KINDS.includes(c.kind)||!TR.includes(t.type))continue;
+  const cl=(k,v)=>Math.min(LIMITS[k][1],Math.max(LIMITS[k][0],Number(v)||DEFAULTS[k]));
+  const ok2=save({id:'my-'+Date.now().toString(36)+ok,name:String(s.name||'Imported bot').slice(0,40),contract:c,trigger:t,stake:cl('stake',s.stake),tp:cl('tp',s.tp),sl:cl('sl',s.sl),runs:Math.round(cl('runs',s.runs)),cool:Math.max(0,Math.min(20,Number(s.cool)||DEFAULTS.cool))});if(ok2.ok)ok++}
+ drawSaved();say(ok?`Imported ${ok} bot${ok>1?'s':''}.`:'I could not find any valid bots in that file.')}catch{say('That file does not look like a NeuroTrade bot backup.')}e.target.value=''};
+/* ---------- understanding what the trader said ---------- */
+const EXAMPLES='For example: <i>"Buy over 3 when 4 digits in a row are at or below 2, stake 2, stop loss 10"</i>, or <i>"Buy odd after 3 even digits in a row"</i>, or <i>"Buy over 1 when digits 0 and 1 are each under 10% of the last 100 ticks"</i>.';
+function help(){say(`I build rule-based <b>paper</b> bots from plain descriptions. Tell me <b>what to buy</b> (Over, Under, Even, Odd, Matches, Differs) and <b>when to trade</b> (a streak of digits, a digit that is rare or common lately, a repeated digit, or a run of even or odd). Add a stake, take-profit, stop-loss, number of runs or a name if you like. ${EXAMPLES}`,'Tell me what to buy and when to trade. For example: buy over 3 when 4 digits in a row are at or below 2.')}
+function handle(text){const t=text.toLowerCase().trim();if(!t)return;
+ if(/^(help|what can you do|how does this work|how do i)/.test(t))return help();
+ if(/\b(list|show|what are)\b.*\bbots\b/.test(t)){const L=load();return say(L.length?'Your saved bots: '+L.map(b=>`<b>${esc(b.name)}</b>`).join(', ')+'.':'You have no saved bots yet.')}
+ if(/\b(delete|remove)\b/.test(t)){const L=load(),hit=L.find(b=>t.includes(b.name.toLowerCase()));if(hit){remove(hit.id);drawSaved();return say(`Deleted <b>${esc(hit.name)}</b>.`,'Deleted.')}return say('Which bot should I delete? Use its name, or press Delete next to it on the right.')}
+ if(draft&&/^(yes|yep|yeah|ok|okay|sure)?[ ,.!]*(please )?(save|keep|store|confirm|looks good|that'?s right|do it|go ahead)\b/.test(t))return doSave();
+ if(draft&&/^(yes|yep|yeah|ok|okay|sure)[ .!]*$/.test(t))return doSave();
+ if(draft&&/^(cancel|discard|never ?mind|scrap|start over|forget it|no)\b/.test(t))return doDiscard();
+ if(/\b(run|start|launch|open|go to)\b.*\b(bots?|it|trading bots)\b/.test(t)&&!/\b(buy|trade|create|make|build)\b/.test(t)){say('Opening Trading Bots.','Opening trading bots.');return toBots()}
+ const warn=[];
+ if(/(real money|live account|real account|deposit)/.test(t))warn.push('NeuroTrade bots are <b>paper-only</b>. They use virtual money and never place real trades.');
+ if(/(guarantee|never lose|always win|can'?t lose|sure win|risk[- ]?free|100 ?%|9\d ?% win|8\d ?% win)/.test(t))warn.push('I can\u2019t build a bot that guarantees wins. Digits are random, so no rule changes the odds. What I can do is make a bot that waits for a condition you choose, with strict limits.');
+ const r=parse(text,draft);
+ if(!r.found.length&&!r.errors.length&&!r.notes.length){say((warn.length?warn.join(' ')+' ':'')+(r.unconditional?'Every bot I build waits for a rule before it trades, so it never trades blindly. ':'I didn\u2019t catch a bot rule in that. ')+EXAMPLES,'I did not catch a bot rule. Try: buy over 3 when 4 digits in a row are at or below 2.');return}
+ draft=r.draft;const out=[...warn,...r.errors.map(esc),...r.notes.map(esc)];
+ if(draft)drawDraft();
+ if(r.missing.includes('contract'))out.push('What should it buy? Over 3, Under 6, Even, Odd, Matches 5 or Differs 2?');
+ else if(r.missing.includes('barrier'))out.push('Which digit should it use for Matches or Differs? You can also say "the last digit".');
+ if(r.missing.includes('trigger'))out.push((r.unconditional?'Every bot I build waits for a rule before it trades. ':'')+'When should it trade? For example <i>"when 4 digits in a row are at or below 2"</i> or <i>"when digit 0 is under 8% of the last 100 ticks"</i>.');
+ if(!r.missing.length){const d=draft;out.push(`Here is your bot, <b>${esc(d.name)}</b>: ${esc(describe(d))} Stake $${d.stake}, take-profit $${d.tp}, stop-loss $${d.sl}, ${d.runs} runs. Say <b>save</b> to keep it, or tell me what to change.`)}
+ say(out.join('<br><br>'),r.missing.length?out.map(s=>s.replace(/<[^>]+>/g,'')).slice(-1)[0]:`${draft.name}. ${describe(draft)} Stake ${draft.stake} dollars, stop loss ${draft.sl}. Say save to keep it, or tell me what to change.`)}
+function submit(){const v=$('inp').value.trim();if(!v)return;$('inp').value='';user(v);handle(v)}
+$('send').onclick=submit;$('inp').addEventListener('keydown',e=>{if(e.key==='Enter')submit()});
+['Buy over 3 after 4 digits in a row at or below 2','Buy under 6 when 5 digits in a row are 6 or above','Buy odd after 3 even digits in a row','Buy differs from the last digit when the same digit appears twice'].forEach(s=>{const b=document.createElement('button');b.type='button';b.textContent=s.replace(/^Buy /,'');b.onclick=()=>{user(s);handle(s)};$('chips').appendChild(b)});
+/* ---------- microphone ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,on=false;
+if(!SR||!window.isSecureContext){$('mic').disabled=true;$('mic').style.opacity=.4;$('micnote').textContent=!SR?'Voice input needs Chrome or Edge. Typing works everywhere.':'Voice input needs a secure (https) page.'}
+else{$('micnote').textContent='Tap the mic and speak. Your browser\u2019s speech service turns audio into text.';
+ rec=new SR();rec.lang='en-US';rec.interimResults=true;rec.continuous=false;let finalText='';
+ rec.onresult=e=>{let t='';for(const r of e.results){t+=r[0].transcript;if(r.isFinal)finalText=t}$('inp').value=t};
+ rec.onend=()=>{on=false;$('mic').classList.remove('on');if(finalText.trim()){const v=finalText.trim();finalText='';$('inp').value='';user(v);handle(v)}};
+ rec.onerror=e=>{on=false;$('mic').classList.remove('on');if(e.error==='not-allowed'||e.error==='service-not-allowed')say('The microphone is blocked. Allow microphone access for this site in your browser, or type your request instead.');else if(e.error==='network')say('I could not reach the browser\u2019s speech service. You can type instead.');else if(e.error!=='no-speech'&&e.error!=='aborted')say('Voice input had a problem ('+esc(e.error)+'). You can type instead.')};
+ $('mic').onclick=()=>{if(on){rec.stop();return}if(pausedForSpeech&&synth)synth.cancel();try{finalText='';rec.start();on=true;$('mic').classList.add('on')}catch{}}}
+drawSaved();say(`Hi, I\u2019m the NeuroTrade agent. Tell me about the bot you want and I\u2019ll build it as a rule-based paper bot. ${EXAMPLES}`);
+</script></body></html>

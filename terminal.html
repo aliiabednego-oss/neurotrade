@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workspace — NeuroTrade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="extras.css">
+<link rel="icon" type="image/png" href="assets/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="assets/neurotrade-icon.svg">
+<link rel="stylesheet" href="hub.css"><link rel="stylesheet" href="contrast-fix.css"><link rel="stylesheet" href="cashier.css"><link rel="stylesheet" href="bots-plus.css"><link rel="stylesheet" href="signals.css"></head>
+<body class="terminal-body">
+<div class="utility-bar" role="banner">
+  <a class="utility-logo" href="home.html" aria-label="NeuroTrade home"><img class="utility-logo-img" src="assets/neurotrade-logo.svg" alt="NeuroTrade"></a>
+  <div class="utility-actions">
+    <a class="utility-btn risk-link" href="risk.html">Risk disclosure</a>
+    <a class="utility-btn learn-link" href="learn.html">Lessons</a>
+    <a class="utility-btn telegram-link" href="#" hidden>Join Telegram</a>
+    <a class="utility-btn whatsapp-link" href="#" hidden>WhatsApp Channel</a>
+  </div>
+  <div class="utility-account">
+    <span class="demo-pill" id="utilityAccountType">SIMULATION</span>
+    <a class="transfer-btn" href="#connection">Connect Deriv demo</a>
+  </div>
+</div>
+<nav class="hub-nav" aria-label="Quick access"><a href="app.html#dashboard">Dashboard</a><a href="app.html#builder">Bot Builder</a><a href="app.html#bots">Trading Bots</a><a href="app.html#agent">AI Agent</a><a href="app.html#bulk">Bulk Trader</a><a href="app.html#proai">Pro AI</a><a href="app.html#analysis">Analysis Tool</a><a href="app.html#charts">Charts</a><a href="app.html#risk">Risk Calculator</a><a href="app.html#manual">Manual Trader</a><a href="app.html#proof">Proof Cards</a><a href="app.html#inspector">Randomness Inspector</a><a href="app.html#tv">TradingView</a></nav>
+<aside class="sidebar" id="sidebar">
+  <a class="brand side-brand logo-card" href="home.html" aria-label="NeuroTrade home"><img class="brand-logo-img" src="assets/neurotrade-logo.svg" alt="NeuroTrade — Scan • Analyse • Trade • Grow"> </a>
+  <div class="side-label">TRADE</div>
+  <a class="side-link" href="#ai-scanner"><span>◉</span> AI Market Scanner</a>
+  <a class="side-link" href="#bots"><span>⬡</span> Curated Bots</a>
+  <a class="side-link" href="#intelligence"><span>◈</span> Strategy Intelligence</a>
+  <a class="side-link" href="#live"><span>⌗</span> Live digits</a>
+  <a class="side-link" href="#safety"><span>◐</span> Safety &amp; limits</a>
+  <div class="side-label">LEARN</div>
+  <a class="side-link" href="learn.html"><span>◈</span> Interactive lessons</a>
+  <a class="side-link" href="learn.html#binary-map"><span>▦</span> Binary options map</a>
+  <a class="side-link" href="blog.html"><span>✎</span> Blog &amp; guides</a>
+  <a class="side-link" href="bot-studio.html"><span>▣</span> Bot builder</a>
+  <a class="side-link" href="synthetic-bot-lab.html"><span>▦</span> Synthetic Bot Lab</a>
+  <a class="side-link" href="indicators.html"><span>⌁</span> Free indicators</a>
+  <div class="side-label">ACCOUNT</div>
+  <a class="side-link" href="#connection"><span>◉</span> Deriv demo (optional)</a>
+  <a class="side-link" href="risk.html"><span>!</span> Risk disclosure</a>
+</aside>
+<div class="main-shell">
+<header class="terminal-top"><button class="mobile-menu" id="mobileMenu">☰</button><div><span class="crumb">Workspace</span><span class="crumb-sep">/</span><b>Trade</b></div><div class="top-right"><span class="market-status"><i></i> OFFLINE DEMO</span><a href="home.html" class="top-home">Public site ↗</a></div></header>
+<main class="terminal-content"><section class="candle-panel" id="candles"><div class="bar"><h2>Live candlesticks</h2><select id="candleSym" aria-label="Market"><option value="R_100">Volatility 100 Index</option><option value="R_75">Volatility 75 Index</option><option value="R_50">Volatility 50 Index</option><option value="1HZ100V">Volatility 100 (1s) Index</option></select><select id="candleTf" aria-label="Candle length"><option value="15">15 sec</option><option value="60" selected>1 min</option><option value="300">5 min</option></select><span id="candleStatus"></span></div><canvas id="candleCv" role="img" aria-label="Live candlestick chart"></canvas><p class="note">Candles are built from Deriv's public tick feed. Hover a candle to read it. Charts describe the past and do not predict the next tick.</p></section>
+<section class="panel ai-scanner-panel" id="ai-scanner">
+  <div class="panel-heading"><div><small>NEUROTRADE CORE · SELECT AND ANALYSE</small><h2>AI Market Scanner</h2></div><span class="pill" id="scannerStatus">CONNECTING</span></div>
+  <div class="scanner-flowchart" id="scannerFlow" data-active="1" role="img" aria-label="Scanner workflow: select, observe, analyse, project, prepare, record"><div class="flow-node" data-step="01"><span class="flow-node-icon">⌖</span><div><small>SELECT</small><b>Choose market</b><em>Volatility index</em></div></div><span class="flow-link" aria-hidden="true"></span><div class="flow-node" data-step="02"><span class="flow-node-icon">⌁</span><div><small>OBSERVE</small><b>Read live ticks</b><em>Digit stream analysis</em></div></div><span class="flow-link" aria-hidden="true"></span><div class="flow-node flow-node-decision" data-step="03"><span class="flow-node-icon">◇</span><div><small>ANALYSE</small><b>Evaluate contract</b><em>Rule-based signal</em></div></div><span class="flow-link flow-link-yes" aria-hidden="true"></span><div class="flow-node" data-step="04"><span class="flow-node-icon">▤</span><div><small>PROJECT</small><b>Review scenarios</b><em>Illustrative odds</em></div></div><span class="flow-link" aria-hidden="true"></span><div class="flow-node" data-step="05"><span class="flow-node-icon">◷</span><div><small>PREPARE</small><b>Entry countdown</b><em>Wait for next tick</em></div></div><span class="flow-link" aria-hidden="true"></span><div class="flow-node flow-node-final" data-step="06"><span class="flow-node-icon">✓</span><div><small>RECORD</small><b>Paper trade</b><em>Track win or loss</em></div></div><div class="flow-loop" aria-hidden="true"><span>no clear edge: skip and keep reading ticks</span></div></div>
+  <div class="sc-bar"><div><b>Live market view is on by default</b><span>No scan needed. Pick any volatility below, or let the AI scanner rank all five.</span></div><div class="sc-bar-actions"><div class="td-chips"><button type="button" class="td-chip" data-vol-pick="1HZ10V" style="--c:#12a89d">Vol 10</button><button type="button" class="td-chip" data-vol-pick="1HZ25V" style="--c:#3286e8">Vol 25</button><button type="button" class="td-chip" data-vol-pick="1HZ50V" style="--c:#9256d8">Vol 50</button><button type="button" class="td-chip" data-vol-pick="1HZ75V" style="--c:#e18b27">Vol 75</button><button type="button" class="td-chip" data-vol-pick="1HZ100V" style="--c:#d94f79">Vol 100</button></div><button type="button" class="td-open" data-ai-open>Open AI Market Scanner</button></div></div>
+  <div id="volFocus" class="vol-focus" aria-live="polite"></div>
+  <p class="note" id="scannerMessage">Signals are estimates, not guarantees. Digits are random.</p>
+</section>
+<section class="panel ls-panel" id="signals">
+  <div class="panel-heading"><div><small>NEUROTRADE CORE · DIGIT SIGNALS</small><h2>Live Trading Signals</h2><p>One signal per volatility market, read from the live digit feed.</p></div><div class="ls-head-right"><span class="pill" id="lsCount">0 live signals</span><label class="ls-win">Window<select id="lsWindow"><option value="100">100 ticks</option><option value="500">500 ticks</option><option value="1000" selected>1,000 ticks</option></select></label></div></div>
+  <div class="ls-grid" id="lsGrid"><p class="desk-empty">Waiting for the live feed…</p></div>
+  <p class="note">Confidence is the share of recent digits on the leading side. It is not a win probability: last digits of volatility indices are random, so a signal cannot improve your odds. Load Signal opens the block builder with paper trading only.</p>
+</section>
+
+<div class="risk-banner" role="note" id="riskBanner">
+  <span class="rb-icon" aria-hidden="true">!</span>
+  <p><b>High risk warning.</b> Binary options and digit trading carry a high risk of losing your whole stake, quickly. Digit outcomes are random and no signal can change that. Everything on this workspace is simulation only; never trade money you cannot afford to lose.</p>
+  <a class="rb-link" href="risk.html">Risk disclosure</a>
+  <span class="rb-chip" id="sfChip" title="Time spent on the trading desk today">Today 0m</span>
+</div>
+<section class="desk-overview" id="desk-overview" aria-label="Trading desk overview">
+  <div class="desk-welcome"><div><span class="desk-eyebrow">NEUROTRADE · MARKET DESK</span><h1>Trading overview</h1><p>Your markets, paper account and strategy activity in one place.</p></div><div class="desk-date"><span class="desk-live-dot"></span><span id="deskFeedStatus">Connecting to public market data</span><small id="deskClock">--:--:--</small></div></div>
+  <div class="desk-kpis">
+    <article class="desk-kpi desk-kpi-primary"><span>VIRTUAL PAPER BALANCE</span><b id="deskBalance">$10,000.00</b><small id="deskBalanceNote">Illustrative starting balance · paper results only</small><i>USD</i></article>
+    <article class="desk-kpi"><span>SESSION NET P/L</span><b id="deskPnl">$0.00</b><small id="deskPnlNote">No paper trades recorded</small></article>
+    <article class="desk-kpi"><span>PAPER TRADES</span><b id="deskTrades">0</b><small id="deskWinRate">Win rate —</small></article>
+    <article class="desk-kpi"><span>BOTS RUNNING</span><b id="deskBotsRunning">0</b><small id="deskBotsNote">Across curated paper bots</small></article>
+  </div>
+  <div class="desk-grid-main">
+    <article class="desk-card desk-market-card"><div class="desk-card-head"><div><span class="desk-eyebrow">MARKET WATCH</span><h2>Volatility indices</h2></div><span class="desk-live-label" id="deskChartFeedBadge"><i></i> SYNTHETIC PREVIEW</span></div><div class="desk-market-list" id="deskMarkets"><div class="desk-empty">Waiting for market snapshots…</div></div></article>
+    <article class="desk-card desk-chart-card"><div class="desk-card-head"><div><span class="desk-eyebrow">PRICE ACTION</span><h2 id="deskChartTitle">Volatility 25 (1s)</h2></div><label class="desk-chart-select">Chart market<select id="deskChartMarket"><option value="1HZ10V">Vol 10</option><option value="1HZ25V" selected>Vol 25</option><option value="1HZ50V">Vol 50</option><option value="1HZ75V">Vol 75</option><option value="1HZ100V">Vol 100</option></select></label></div><div class="desk-chart-meta"><b id="deskChartPrice">—</b><span id="deskChartChange">Waiting for ticks</span></div><div class="desk-chart-plot"><div class="desk-chart-grid"><i></i><i></i><i></i><i></i></div><svg id="deskPriceChart" viewBox="0 0 720 230" preserveAspectRatio="none" role="img" aria-label="Candlestick price chart"><g id="deskCandles"></g></svg></div><div class="desk-chart-foot"><span id="deskChartFootLabel">CANDLE PREVIEW · UPDATES AUTOMATICALLY</span><span id="deskChartTime">—</span></div></article>
+  </div>
+  <div class="desk-grid-bottom">
+    <article class="desk-card"><div class="desk-card-head"><div><span class="desk-eyebrow">AUTOMATION</span><h2>Bot activity</h2></div><a href="#bots" class="desk-link">Manage bots ↗</a></div><div id="deskBotActivity" class="desk-bot-activity"><p class="desk-empty">No bots are running. Start a paper bot to see its activity here.</p></div></article>
+    <article class="desk-card desk-history-card"><div class="desk-card-head"><div><span class="desk-eyebrow">EXECUTION LOG</span><h2>Recent paper trades</h2></div><span class="desk-history-count" id="deskHistoryCount">0 records</span></div><div class="desk-table-wrap"><table class="desk-table"><thead><tr><th>Strategy</th><th>Market type</th><th>Result</th><th>Stake</th><th>Net P/L</th><th>Time</th></tr></thead><tbody id="deskTradeRows"><tr><td colspan="6" class="desk-empty">Your completed paper trades will appear here.</td></tr></tbody></table></div><p class="desk-footnote">Paper-trading journal stored in this browser. It is not a Deriv account statement.</p></article>
+  </div>
+  <div class="desk-account-note"><span>ACCOUNT STATUS</span><b id="deskAccountStatus">PAPER ACCOUNT · ACTIVE</b><small>Connect a Deriv demo account below to view its separately reported balance. This summary is not a Deriv account statement.</small><a href="#connection">Account connections ↗</a></div>
+</section>
+
+<section class="panel bots-panel" id="bots">
+  <div class="panel-heading"><div><small>BOT ARENA</small><h2>Curated Bots</h2><p>20 curated rule-based paper bots use the live feed. Each rule is inspectable and testable; this does not mean profitable. Virtual dollars only.</p></div><span class="pill" id="botsStatus">Connecting…</span></div>
+  <div class="bot-controls"><label>Arena market<select id="botsMarket"></select></label><label class="bot-search">Search bots<input id="botSearch" type="search" placeholder="e.g. Over, Even, Frequency" autocomplete="off"></label><button type="button" class="hs-btn" id="botsRunVisible">Run all</button><button type="button" class="hs-btn is-on" id="botsStopAll">Stop all</button><button type="button" class="sf-btn quiet" id="botsReset">Reset scorecards</button><span class="pill" id="botsRunning">0 running</span><button type="button" id="botsRunAll" hidden aria-hidden="true" tabindex="-1">Run all bots</button></div>
+  <div class="bot-tabs" id="botTabs" role="tablist" aria-label="Bot categories"></div>
+  <div class="bot-grid" id="botGrid"></div>
+  <p class="note">Paper trades only · $1 base stake · $10 virtual stop-loss · 200-trade limit. Random outcomes; no bot guarantees an edge.</p>
+</section>
+<section class="panel si-panel" id="intelligence">
+  <div class="panel-heading"><div><small>STRATEGY INTELLIGENCE</small><h2>Explain why a strategy succeeds or fails</h2><p>Odds, luck and results, explained with charts.</p></div></div>
+  <div class="si-layout">
+    <div class="si-main">
+      <div class="si-card"><div class="si-cardhead"><h3>Why did it win or lose?</h3><label class="sr-only" for="siPick">Strategy</label><select id="siPick"><option value="">No results yet</option></select></div><div id="siBody"></div></div>
+      <div class="si-card"><div class="si-cardhead"><h3>Performance comparison</h3></div><div id="siCompare"></div></div>
+    </div>
+    <aside class="si-side">
+      <div class="si-card" id="siProgress"></div>
+      <div class="si-card" id="siRisk"></div>
+      <div class="si-card"><h4>Latest guides</h4><ul class="si-guides"><li><a href="blog.html#digit-basics"><b>Digit trading basics</b><span>How the six contract types work</span></a></li><li><a href="blog.html#risk-management"><b>Five risk rules</b><span>Fixed stakes, loss limits and breaks</span></a></li><li><a href="learn.html"><b>Interactive lessons</b><span>Test the odds with your own numbers</span></a></li></ul></div>
+    </aside>
+  </div>
+</section>
+<section class="panel digits-panel digit-trading-workspace" id="live">
+  <div class="panel-heading"><div><small>NEUROTRADE CORE · BINARY OPTIONS / DIGITS</small><h2>Live digit trading workspace</h2><p>Real Deriv ticks, last-digit view. Analytics only.</p></div><span class="pill" id="liveStatus">DISCONNECTED</span></div>
+  <div class="analytics-toolbar"><div><label for="liveSymbol">Symbol</label><select id="liveSymbol"><option value="1HZ100V">Volatility 100 (1s)</option><option value="1HZ75V">Volatility 75 (1s)</option><option value="1HZ50V">Volatility 50 (1s)</option><option value="1HZ25V">Volatility 25 (1s)</option><option value="1HZ10V">Volatility 10 (1s)</option><option value="R_100">Volatility 100</option><option value="R_75">Volatility 75</option><option value="R_50">Volatility 50</option><option value="R_25">Volatility 25</option><option value="R_10">Volatility 10</option></select></div><div><label for="liveWindow">Frequency window</label><select id="liveWindow"><option value="25">25 ticks</option><option value="50">50 ticks</option><option value="100">100 ticks</option><option value="500" selected>500 ticks</option><option value="1000">1,000 ticks</option></select></div><button class="secondary-btn" id="liveToggle">▶ Start stream</button></div>
+  <div class="analytics-kpis digit-kpis"><div class="analytics-kpi"><small>Ticks received</small><b id="liveCount">0</b></div><div class="analytics-kpi"><small>Latest digit</small><b id="liveLast" class="live-last-digit">—</b></div><div class="analytics-kpi"><small>Most frequent · selected window</small><b id="liveMost">—</b></div><div class="analytics-kpi"><small>Least frequent · selected window</small><b id="liveLeast">—</b></div></div>
+  <div class="digit-live-grid"><div><div class="digit-subheading">RECENT DIGITS <span>Newest first</span></div><div id="liveTape" class="digit-tape" aria-live="polite"><span class="digit-tape-empty">Connecting to the live feed…</span></div></div><div><div class="digit-subheading">LIVE FREQUENCY <span id="liveWindowLabel">Rolling window · 500 ticks</span></div><div id="liveDist" class="distribution"></div></div></div>
+  <div class="digit-contract-explorer"><div class="digit-subheading">DIGIT CONTRACT REFERENCE <span>Deriv contract families</span></div><div class="contract-type-grid"><button type="button" class="contract-type active" data-contract="matches"><b>Matches</b><span class="ct-pips" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span><small>10% chance</small></button><button type="button" class="contract-type" data-contract="differs"><b>Differs</b><span class="ct-pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i></span><small>90% chance</small></button><button type="button" class="contract-type" data-contract="over"><b>Over 3</b><span class="ct-pips" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><small>60% chance</small></button><button type="button" class="contract-type" data-contract="under"><b>Under 6</b><span class="ct-pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><small>60% chance</small></button><button type="button" class="contract-type" data-contract="even"><b>Even</b><span class="ct-pips" aria-hidden="true"><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i></span><small>50% chance</small></button><button type="button" class="contract-type" data-contract="odd"><b>Odd</b><span class="ct-pips" aria-hidden="true"><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i></span><small>50% chance</small></button><button type="button" class="contract-type" data-contract="rise"><b>Rise</b><span class="ct-arrow" aria-hidden="true">▲</span><small>Next tick higher · ~50%</small></button><button type="button" class="contract-type" data-contract="fall"><b>Fall</b><span class="ct-arrow" aria-hidden="true">▼</span><small>Next tick lower · ~50%</small></button></div><p class="note" id="contractExplainer">Pick a contract to see which digits win.</p></div>
+  <p class="note" id="liveNote">Past frequencies only. Not a forecast.</p>
+</section>
+<section class="panel extra-module safety-panel" id="safety">
+  <div class="panel-heading"><div><small>NEUROTRADE SIGNATURE SYSTEM E · HEALTHY HABITS</small><h2>Safety &amp; time limits</h2><p>Cool-down, daily limit and reminders for paper trades.</p></div><span class="pill" id="sfStatus">Trading allowed</span></div>
+  <div class="sf-grid">
+    <label>Cool-down after losses in a row<select id="sfCoolLosses"><option value="0">Off</option><option value="2">2 losses</option><option value="3">3 losses</option><option value="4">4 losses</option><option value="5">5 losses</option></select></label>
+    <label>Cool-down length<select id="sfCoolMinutes"><option value="1">1 minute</option><option value="2">2 minutes</option><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option></select></label>
+    <label>Daily time limit<select id="sfLimit"><option value="0">Off</option><option value="30">30 minutes</option><option value="60">60 minutes</option><option value="90">90 minutes</option><option value="120">120 minutes</option><option value="180">180 minutes</option></select></label>
+    <label>Remind me every<select id="sfRemind"><option value="0">Never</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select></label>
+  </div>
+  <div class="sf-stats">
+    <div><small>Time on the desk today</small><b id="sfToday">0m</b><div class="sf-meter"><i id="sfBar"></i></div></div>
+    <div><small>Current losing streak</small><b id="sfStreak">0 losses in a row</b></div>
+    <div><button type="button" class="sf-btn" id="sfBreakNow">Take a 15-minute break</button></div>
+  </div>
+  <p class="note">Advisory. Set limits on Deriv too.</p>
+</section>
+<section class="panel learn-strip" id="learn">
+  <div class="panel-heading"><div><small>LEARN</small><h2>Learn binary options</h2><p>Short and hands-on. No real money.</p></div></div>
+  <div class="learn-grid">
+    <a href="learn.html#binary-map" style="--lc:#0b5cff"><b>Binary options map</b><span>Six contract types, drawn out</span></a>
+    <a href="learn.html" style="--lc:#6d3df2"><b>Interactive lessons</b><span>Odds, edge and streaks</span></a>
+    <a href="blog.html#risk-management" style="--lc:#d6336c"><b>Five risk rules</b><span>Limits that protect you</span></a>
+    <a href="bot-studio.html" style="--lc:#0e9f8e"><b>Bot builder</b><span>Build and backtest a strategy</span></a>
+  </div>
+</section>
+<section class="panel deriv-connection" id="connection">
+  <div class="panel-heading"><div><small>THIRD-PARTY ACCOUNT CONNECTION</small><h2>Connect your Deriv account</h2><p>Sign in with Deriv. We never see your password.</p></div><span class="pill" id="derivConnectionStatus">NOT CONNECTED</span></div>
+  <div class="connection-actions"><a class="primary-btn" href="/auth/login" id="connectDeriv">Connect with Deriv</a><button class="secondary-btn" id="refreshDerivAccounts" type="button" hidden>Refresh account list</button><button class="danger-btn" id="disconnectDeriv" type="button" hidden>Disconnect</button></div>
+  <div id="derivAccountArea" class="deriv-account-area"><p class="note">Live charts work without signing in.</p></div>
+  <p class="note">Demo accounts only. Real-money trading is off.</p>
+</section>
+<footer class="terminal-footer">NeuroTrade · Run independently by a Deriv Affiliate, in partnership with Deriv. Educational use only. Not financial advice.<br><span class="deriv-disc">The products offered on the Deriv website are complex derivative products that carry a significant risk of potential loss. CFDs are complex instruments with a high risk of losing money rapidly due to leverage. You should consider whether you understand how these products work and whether you can afford to take the high risk of losing your money.</span></footer>
+</main></div>
+<button type="button" class="ai-fab" id="aiFab" aria-haspopup="dialog" aria-controls="aiModal" aria-label="Open AI Market Scanner"><span>AI</span></button>
+<div class="ai-modal" id="aiModal" role="dialog" aria-modal="true" aria-labelledby="aiTitle" hidden>
+  <div class="ai-card" data-step="form">
+    <header class="ai-head"><i class="ai-dot"></i><h3 id="aiTitle">AI Market Scanner</h3><button type="button" class="ai-x" id="aiClose" aria-label="Close">×</button></header>
+    <div class="ai-body">
+      <div class="ai-acct"><small>Trading account</small><b><em>PAPER</em> USD 10,000.00 virtual</b></div>
+      <div class="ai-only-form">
+        <p class="ai-lbl">Trade type</p>
+        <div class="ai-fam" id="aiFam" role="radiogroup" aria-label="Trade type">
+          <button type="button" role="radio" aria-checked="false" data-ai-family="matchdiff">Matches / Differs</button>
+          <button type="button" role="radio" aria-checked="false" data-ai-family="evenodd">Even / Odd</button>
+          <button type="button" role="radio" aria-checked="true" class="is-on" data-ai-family="overunder">Over / Under</button>
+          <button type="button" role="radio" aria-checked="false" data-ai-family="risefall">Rise / Fall</button>
+        </div>
+      </div>
+      <div class="ai-result" id="aiResult" hidden></div>
+      <div class="ai-fields">
+        <label>Stake (= initial)<input id="aiStake" type="number" min="0.35" max="5" step="0.01" value="1"></label>
+        <label>Martingale ×<input id="aiMart" type="number" min="1" max="5" step="0.1" value="1"></label>
+        <label>Take Profit ($)<input id="aiTp" type="number" min="1" step="1" value="10"></label>
+        <label>Stop Loss (no. of losses, max 8)<input id="aiSl" type="number" min="1" max="8" step="1" value="3"></label>
+      </div>
+      <p class="ai-hint">Martingale ×1 keeps a flat stake. A higher number raises the stake after each loss and can lose quickly. Stakes are capped at 5 USD virtual.</p>
+      <div class="ai-only-form">
+        <button type="button" class="ai-multi" id="aiMulti" aria-pressed="true"><b>Multi-Market Scan</b><span id="aiMultiTxt">Scanning all 5 markets</span></button>
+        <label class="ai-one" id="aiOne" hidden>Market<select id="aiMarketPick"></select></label>
+      </div>
+      <p class="ai-status" id="aiStatus" role="status"></p>
+    </div>
+    <footer class="ai-foot">
+      <div class="ai-only-form"><button type="button" class="ai-btn ghost" id="aiCancel">Cancel</button><button type="button" class="ai-btn primary" id="aiScan">Scan Markets</button></div>
+      <div class="ai-only-result"><button type="button" class="ai-btn ghost" id="aiAgain">New Scan</button><button type="button" class="ai-btn green" id="aiLoad">Load only</button><button type="button" class="ai-btn primary" id="aiRun">Load &amp; Run</button></div>
+    </footer>
+  </div>
+</div>
+<script src="config.js"></script>
+<script type="module" src="integration/live-panel.js"></script>
+<script type="module" src="integration/desk-overview.js"></script>
+<script type="module" src="integration/ai-market-scanner.js"></script>
+<script type="module" src="integration/bot-arena.js"></script>
+<script type="module" src="integration/live-signals.js"></script>
+<script type="module" src="integration/strategy-intel.js"></script>
+<script type="module" src="integration/account-panel.js"></script>
+<script src="integration/utility-bar.js"></script>
+<script src="integration/cashier-bar.js"></script>
+<script>
+document.getElementById('mobileMenu')?.addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
+document.querySelectorAll('.side-link').forEach(l=>l.addEventListener('click',()=>document.getElementById('sidebar').classList.remove('open')));
+</script>
+<div class="market-coins" aria-hidden="true"><span>₿</span><span>◆</span><span>$</span></div><script>(function(){const c=document.createElement("canvas");c.className="market-bg";document.body.prepend(c);const x=c.getContext("2d");let w,h,pts=[];function size(){w=c.width=innerWidth;h=c.height=innerHeight;pts=Array.from({length:70},()=>({x:Math.random()*w,y:Math.random()*h,v:1+Math.random()*2,up:Math.random()>.5}))}function draw(){x.clearRect(0,0,w,h);for(const p of pts){p.y-=p.v;if(p.y<70)p.y=h;x.fillStyle=p.up?"rgba(23,214,139,.48)":"rgba(255,75,75,.42)";x.fillRect(p.x,p.y,3,7);x.fillRect(p.x-2,p.y+3,7,1)}requestAnimationFrame(draw)}addEventListener("resize",size);size();draw()})();</script><script src="config.js"></script><script src="hub.js"></script></body>
+</html>

@@ -1,0 +1,17 @@
+/* V9.5 digit-bot extras: heatmap, pair table, balance gauge, market consensus chips */
+.bot-extra:empty{display:none}
+.bot-extra small{display:block;margin-top:4px;font-size:10px}
+.bot-extra .heat{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.bot-extra .heat span{border-radius:5px;padding:3px 0;text-align:center;background:rgba(224,60,60,calc(.08 + var(--h)*.8));color:#172b25;line-height:1.15}
+.bot-extra .heat b{display:block;font-size:12px}.bot-extra .heat i{display:block;font-style:normal;font-size:9px;opacity:.85}
+.bot-extra .pairs{width:100%;border-collapse:collapse;font-size:11px}
+.bot-extra .pairs th,.bot-extra .pairs td{padding:3px 6px;text-align:center;border-bottom:1px solid #0001}
+.bot-extra .pairs tr.now td{background:#e7dcff;font-weight:700}
+.bot-extra .gauge2{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700}
+.bot-extra .g2{flex:1;height:8px;border-radius:4px;background:#6d3df2;position:relative;overflow:hidden}
+.bot-extra .g2 i{position:absolute;left:0;top:0;bottom:0;background:#12a89d}
+.bot-extra .g2 u{position:absolute;left:50%;top:0;bottom:0;width:2px;background:#fff}
+.bot-extra .cons{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.bot-extra .cons span{border-radius:6px;padding:4px 0;text-align:center;background:#e5e7eb;color:#172b25;line-height:1.2}
+.bot-extra .cons .b-H{background:#bff0d8}.bot-extra .cons .b-L{background:#ffd9c2}
+.bot-extra .cons b{display:block;font-size:11px}.bot-extra .cons i{display:block;font-style:normal;font-size:9px}

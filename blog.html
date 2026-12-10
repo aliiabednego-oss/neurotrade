@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blog and guides: digit trading, risk and Deriv setup | NeuroTrade</title>
+<meta name="description" content="Plain-language guides on how digit contracts work, five risk rules for digit traders, and how to open a Deriv account and practise on demo first.">
+<meta property="og:title" content="Blog and guides: digit trading, risk and Deriv setup | NeuroTrade"><meta property="og:description" content="Plain-language guides on how digit contracts work, five risk rules for digit traders, and how to open a Deriv account and practise on demo first."><meta property="og:type" content="website">
+<meta name="theme-color" content="#0a2540">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/favicon.svg">
+<link rel="stylesheet" href="clean.css">
+<link rel="icon" type="image/svg+xml" href="assets/neurotrade-icon.svg">
+<link rel="stylesheet" href="hub.css"><link rel="stylesheet" href="contrast-fix.css"></head>
+<body class="clean">
+<div class="top">
+<div class="riskbar" role="note"><div class="wrap"><i aria-hidden="true">!</i><span><b>High risk warning.</b> Binary options and digit trading carry a high risk of losing your whole stake. Never trade money you cannot afford to lose.</span><a href="risk.html">Risk disclosure</a></div></div>
+<header class="nav"><div class="wrap">
+<a class="brand" href="home.html" aria-label="NeuroTrade home"><img class="brand-logo-img" src="assets/neurotrade-logo.svg" alt="NeuroTrade — Scan • Analyse • Trade • Grow"> </a>
+<nav id="mainNav" aria-label="Main"><a href="index.html#get-started">Get started</a><a href="index.html#platform">Platform</a><a href="indicators.html">Tools</a><a href="learn.html">Lessons</a><a href="blog.html" aria-current="page">Blog</a><a href="contact.html">Contact</a></nav>
+<a class="btn btn-blue btn-sm cta" href="terminal.html">Open workspace</a>
+<button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav">Menu</button>
+</div></header>
+</div>
+<main>
+<div class="phead"><div class="wrap"><h1>Blog and guides</h1><p>Plain-language guides on digit trading, risk and getting set up. We write about the odds as they are, not as we would like them to be.</p></div></div>
+<section class="sec" style="padding-bottom:20px"><div class="wrap"><div class="posts">
+<article class="post-card"><div class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h12M4 16h16"/><circle cx="19" cy="8" r="2"/><circle cx="8" cy="16" r="2" fill="#fff"/></svg></div><div class="pb"><small>Basics · 5 min read</small><h3>Digit trading basics: how Deriv’s digit contracts work</h3><p>Matches, Differs, Even, Odd, Over and Under, and what each one really pays.</p><a class="link" href="#digit-basics">Read the guide →</a></div></article>
+<article class="post-card"><div class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M12 8v5M12 16v.5"/></svg></div><div class="pb"><small>Risk · 6 min read</small><h3>Risk management for digit traders: five rules</h3><p>Fixed stakes, loss limits, breaks and why doubling after a loss fails.</p><a class="link" href="#risk-management">Read the guide →</a></div></article>
+<article class="post-card"><div class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 6-8"/><path d="M3 21h18"/><circle cx="18" cy="6" r="1.6" fill="currentColor"/></svg></div><div class="pb"><small>Getting started · 4 min read</small><h3>How to open a Deriv account and practise on demo first</h3><p>Sign-up, demo account and connecting it to NeuroTrade, step by step.</p><a class="link" href="#deriv-account">Read the guide →</a></div></article>
+</div></div></section>
+
+<article class="post" id="digit-basics">
+<span class="kicker" style="color:var(--blue);font-weight:700;font-size:13px">Basics</span>
+<h2>Digit trading basics: how Deriv’s digit contracts work</h2>
+<div class="meta">5 min read · Educational content, not financial advice</div>
+<p>Digit contracts are a type of binary option. You do not predict whether the price goes up or down. You predict something about the <b>last digit</b> of the price when the contract ends, usually a few ticks after you buy.</p>
+<h3>The six contract types</h3>
+<table class="table"><thead><tr><th>Contract</th><th>You win if the last digit…</th><th>Chance to win</th></tr></thead><tbody>
+<tr><td>Matches</td><td>equals your chosen digit</td><td>10%</td></tr>
+<tr><td>Differs</td><td>is anything except your chosen digit</td><td>90%</td></tr>
+<tr><td>Even</td><td>is 0, 2, 4, 6 or 8</td><td>50%</td></tr>
+<tr><td>Odd</td><td>is 1, 3, 5, 7 or 9</td><td>50%</td></tr>
+<tr><td>Over 3</td><td>is 4 to 9</td><td>60%</td></tr>
+<tr><td>Under 6</td><td>is 0 to 5</td><td>60%</td></tr>
+</tbody></table>
+<h3>Why the digits are random</h3>
+<p>Volatility indices are synthetic. A random number generator creates the prices, so each last digit is independent of the ones before it. Every digit has about a 10% chance on every tick, whatever happened recently.</p>
+<h3>What a contract pays</h3>
+<p>The payout is shown before you buy. It is set below the fair value for the chance of winning, so on average you get back less than you stake. Differs wins most often but pays very little per win. Matches rarely wins but pays more. Neither beats the margin over time.</p>
+<div class="callout"><b>Try it yourself.</b> The <a class="link" href="learn.html#lesson-edge">house edge lesson</a> lets you change the contract and stake and see the expected result.</div>
+<h3>Where to go next</h3>
+<p>Practise each contract on paper in the <a class="link" href="terminal.html#live">NeuroTrade workspace</a>, then read the <a class="link" href="#risk-management">risk rules</a> before you use any real money.</p>
+</article>
+
+<article class="post" id="risk-management">
+<span class="kicker" style="color:var(--blue);font-weight:700;font-size:13px">Risk</span>
+<h2>Risk management for digit traders: five rules</h2>
+<div class="meta">6 min read · Educational content, not financial advice</div>
+<p>You cannot control whether a digit wins. You can control how much you can lose and how long you keep going. These five rules do that.</p>
+<h3>1. Decide your daily loss limit before you start</h3>
+<p>Pick an amount you could lose without it hurting, write it down and stop when you reach it. Deciding in advance matters because you will not decide well after a string of losses.</p>
+<h3>2. Use a fixed stake</h3>
+<p>Keep the stake the same on every trade. A small fixed stake means a bad run is survivable.</p>
+<h3>3. Never double after a loss</h3>
+<p>Doubling looks safe because one win recovers everything. But a losing streak is not rare, and the stake grows fast:</p>
+<table class="table"><thead><tr><th>Losses in a row</th><th>Next stake (starting at $1)</th><th>Total lost so far</th></tr></thead><tbody>
+<tr><td>3</td><td>$8</td><td>$7</td></tr><tr><td>5</td><td>$32</td><td>$31</td></tr><tr><td>7</td><td>$128</td><td>$127</td></tr><tr><td>9</td><td>$512</td><td>$511</td></tr></tbody></table>
+<p>Even on a coin-flip contract, nine losses in a row happens regularly over enough trades, and by then the stake is far beyond what most people planned to risk.</p>
+<h3>4. Stop after consecutive losses</h3>
+<p>Choose a number, such as three losses in a row, and take a break when it happens. Chasing losses is the most common way small losses turn into large ones. NeuroTrade’s <a class="link" href="terminal.html#safety">cool-down lock</a> does this for you on paper trades, so you can build the habit before real money is involved.</p>
+<h3>5. Limit your time and keep a record</h3>
+<p>Long sessions lead to tired decisions. Set a daily time limit and write down every trade and how you felt. If the record shows you losing money, that is useful information, not a reason to trade more.</p>
+<div class="callout"><b>Most important:</b> only trade money you can afford to lose. No rule removes the risk, and the margin in the payouts means the average result is a loss.</div>
+</article>
+
+<article class="post" id="deriv-account" style="border-bottom:0">
+<span class="kicker" style="color:var(--blue);font-weight:700;font-size:13px">Getting started</span>
+<h2>How to open a Deriv account and practise on demo first</h2>
+<div class="meta">4 min read · We may earn a commission if you sign up through our links, at no extra cost to you</div>
+<p>Deriv gives new accounts a demo account with virtual money. That is the right place to learn how digit contracts behave, because losing virtual money costs nothing.</p>
+<h3>Steps</h3>
+<ol>
+<li><b>Go to Deriv’s sign-up page.</b> <a class="link" href="https://t.deriv.link/?t=GRQQ5Y5WH62C" target="_blank" rel="noopener sponsored">Open Deriv sign-up</a>. Check first that Deriv’s products are available where you live.</li>
+<li><b>Create your account.</b> Enter your email, confirm it from the message Deriv sends you and choose a strong, unique password.</li>
+<li><b>Complete the setup questions.</b> Deriv may ask for personal details and may ask you to verify your identity and address before you can use a real-money account. The demo account is available without depositing.</li>
+<li><b>Switch to the demo account.</b> Use the account switcher in Deriv and confirm the balance says “Demo” before you trade.</li>
+<li><b>Connect it to NeuroTrade (optional).</b> Open the <a class="link" href="terminal.html#connection">workspace</a>, choose Connect with Deriv, sign in on Deriv’s own page and approve a demo account. NeuroTrade never sees your Deriv password.</li>
+<li><b>Practise with paper trades.</b> Choose a Volatility (1s) market on the desk and place paper trades with your limits switched on.</li>
+</ol>
+<div class="callout"><b>Before you ever use real money:</b> read <a class="link" href="risk.html">the risk disclosure</a>, set deposit limits on your Deriv account and decide your daily loss limit. Digit trading carries a high risk of losing your whole stake.</div>
+</article>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="cols">
+<div><a class="brand" href="home.html"><img class="brand-logo-img" src="assets/neurotrade-logo.svg" alt="NeuroTrade — Scan • Analyse • Trade • Grow"> </a><p>A free practice workspace for Deriv Volatility markets, with honest statistics and built-in limits.</p></div>
+<div><h4>Product</h4><ul><li><a href="terminal.html">Trading workspace</a></li><li><a href="bot-studio.html">Bot Studio</a></li><li><a href="indicators.html">Tools &amp; bots</a></li><li><a href="index.html#get-started">Get started</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="learn.html">Interactive lessons</a></li><li><a href="blog.html">Blog and guides</a></li><li><a href="risk.html">Risk disclosure</a></li><li><a href="security.html">Security and privacy</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="contact.html">Contact</a></li></ul><div data-socials-col hidden style="margin-top:18px"><h4>Follow</h4><ul data-socials></ul></div></div>
+</div>
+<div class="legal">
+<span><b>Risk warning:</b> Trading binary options and digit contracts carries a high risk of losing all the money you stake. Outcomes of Volatility index digits are random and no tool, signal or indicator can guarantee a result. Past performance does not indicate future results.</span>
+<span>NeuroTrade is an independent website run by a Deriv Affiliate, in partnership with Deriv. Some links on this site are referral links to Deriv and TradingView, and we may earn a commission if you open an account through them, at no extra cost to you. Deriv products may not be available in your country, so check Deriv's terms before you sign up.</span>
+<span class="deriv-disc">The products offered on the Deriv website are complex derivative products that carry a significant risk of potential loss. CFDs are complex instruments with a high risk of losing money rapidly due to leverage. You should consider whether you understand how these products work and whether you can afford to take the high risk of losing your money.</span>
+<span>© <span data-year>2026</span> NeuroTrade. Trading workspace uses simulation only; no real-money trading is enabled.</span>
+</div>
+</div></footer>
+<script src="config.js"></script>
+<script src="site.js"></script>
+<script src="hub.js"></script></body></html>

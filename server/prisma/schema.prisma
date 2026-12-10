@@ -1,0 +1,166 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Initial production data model blueprint. The current browser prototype does not
+// provision this database or claim that its local records are multi-user secure.
+model User {
+  id              String   @id @default(cuid())
+  email           String   @unique
+  username        String   @unique
+  passwordHash    String
+  emailVerifiedAt DateTime?
+  disabledAt      DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  roleAssignments UserRole[]
+  accounts        AccountMode[]
+  brokerLinks     BrokerConnection[]
+  auditEvents     AuditLog[]
+  supportTickets  SupportTicket[]
+}
+
+model Role {
+  id          String @id @default(cuid())
+  name        String @unique
+  assignments UserRole[]
+}
+
+model UserRole {
+  userId String
+  roleId String
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role   Role @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  @@id([userId, roleId])
+}
+
+model AccountMode {
+  id        String   @id @default(cuid())
+  userId    String
+  mode      String   // SIMULATION or LIVE; enforce allowed actions in backend policy
+  label     String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  simulationAccount SimulationAccount?
+  brokerConnection BrokerConnection?
+  trades    Trade[]
+  @@index([userId, mode])
+}
+
+model SimulationAccount {
+  id             String @id @default(cuid())
+  accountModeId  String @unique
+  virtualBalance Decimal @db.Decimal(18, 2)
+  currency       String @default("USD")
+  settings       Json?
+  accountMode    AccountMode @relation(fields: [accountModeId], references: [id], onDelete: Cascade)
+}
+
+model BrokerConnection {
+  id               String @id @default(cuid())
+  userId           String
+  accountModeId    String @unique
+  provider         String @default("Deriv")
+  providerAccountRef String
+  encryptedTokenRef String // secret-manager reference only; never store plaintext token here
+  status           String @default("PENDING")
+  createdAt        DateTime @default(now())
+  user             User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accountMode      AccountMode @relation(fields: [accountModeId], references: [id], onDelete: Cascade)
+}
+
+model Trade {
+  id            String @id @default(cuid())
+  accountModeId String
+  source        String // BROKER_VERIFIED or SIMULATION
+  market        String
+  contract      String
+  barrier       Int?
+  stake         Decimal @db.Decimal(18, 2)
+  status        String
+  outcome       String?
+  profitLoss    Decimal? @db.Decimal(18, 2)
+  openedAt      DateTime @default(now())
+  closedAt      DateTime?
+  accountMode   AccountMode @relation(fields: [accountModeId], references: [id], onDelete: Cascade)
+  events        TradeEvent[]
+  notes         TradeNote[]
+  @@index([accountModeId, openedAt])
+}
+
+model TradeEvent {
+  id        String @id @default(cuid())
+  tradeId   String
+  eventType String
+  payload   Json?
+  createdAt DateTime @default(now())
+  trade     Trade @relation(fields: [tradeId], references: [id], onDelete: Cascade)
+}
+
+model RiskRule {
+  id        String @id @default(cuid())
+  accountModeId String
+  ruleKey   String
+  ruleValue Json
+  updatedAt DateTime @updatedAt
+  @@unique([accountModeId, ruleKey])
+}
+
+model ScannerSignal {
+  id        String @id @default(cuid())
+  userId    String
+  market    String
+  interval  String @default("1s")
+  signal    Json
+  createdAt DateTime @default(now())
+  @@index([userId, createdAt])
+}
+
+model Strategy {
+  id        String @id @default(cuid())
+  userId    String
+  name      String
+  settings  Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([userId])
+}
+
+model TradeNote {
+  id        String @id @default(cuid())
+  tradeId   String
+  body      String
+  createdAt DateTime @default(now())
+  trade     Trade @relation(fields: [tradeId], references: [id], onDelete: Cascade)
+}
+
+model AuditLog {
+  id        String @id @default(cuid())
+  userId    String?
+  actorType String
+  action    String
+  target    String?
+  metadata  Json?
+  ipHash    String?
+  createdAt DateTime @default(now())
+  user      User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+  @@index([createdAt])
+  @@index([userId, createdAt])
+}
+
+model SupportTicket {
+  id        String @id @default(cuid())
+  userId    String
+  subject   String
+  category  String
+  body      String
+  status    String @default("OPEN")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

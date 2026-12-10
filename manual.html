@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Manual Trader</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="app.css">
+<style>
+body.manual{padding:12px 18px 70px}
+.top{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px}.top>div{min-width:0}.top label{margin:0 0 4px}
+.top select,.top input{padding:9px 10px;width:auto}.seg{display:flex;border:1px solid #9aa8ba;border-radius:8px;overflow:hidden}.seg button{border:0;background:#fff;padding:9px 12px;font:700 12px inherit;color:#172b45;cursor:pointer;border-right:1px solid #d8e0ea}.seg button:last-child{border:0}.seg button.on{background:#0f3a7a;color:#fff}
+.stk{display:flex;align-items:center}.stk button{width:34px;height:37px;border:1px solid #9aa8ba;background:#f3f4f6;font-size:18px;cursor:pointer;color:#172b45}.stk button:first-child{border-radius:8px 0 0 8px}.stk button:last-child{border-radius:0 8px 8px 0}.stk input{width:76px;border-radius:0;text-align:center;border-left:0;border-right:0}
+.badge{margin-left:auto;font-size:11px;font-weight:800;color:#52627f;background:#eef4fc;border-radius:99px;padding:6px 12px}
+.chartbox{position:relative;border:1px solid #e1e8f0;border-radius:14px;background:#fff;box-shadow:0 4px 18px #0a254010;overflow:hidden}
+#cv{display:block;width:100%;height:clamp(300px,46vh,420px)}
+#zone{position:absolute;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+#zone small{font-size:10px;font-weight:800;letter-spacing:.7px;color:#52627f;text-align:center}
+.tb{border:0;border-radius:10px;color:#fff;padding:10px 8px;cursor:pointer;font:800 15px inherit;line-height:1.25;box-shadow:0 5px 14px #0a254022}.tb span{display:block;font-weight:600;font-size:11px;opacity:.95}.tb:active{transform:scale(.98)}
+.tb.g{background:#177a76}.tb.r{background:#d12f2f}.tb:disabled{opacity:.5;cursor:not-allowed}
+.digrow{display:flex;justify-content:center;gap:clamp(6px,1.6vw,22px);align-items:flex-start;padding:16px 4px 8px;flex-wrap:wrap}
+.dc{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;width:58px;position:relative}.dc.dis{cursor:default;opacity:.45}
+.ring{width:44px;height:44px;border-radius:50%;background:conic-gradient(var(--c) var(--a),#d9dbe4 0);display:grid;place-items:center;transition:transform .15s}
+.ring i{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 15px inherit;font-style:normal;color:#10233a}
+.dc.win .ring i{background:#ece6fb}.dc.cur .ring{transform:scale(1.32)}.dc.cur{margin-top:5px}.dc.sel .ring{box-shadow:0 0 0 3px #0f5fd7}
+.dc b{font-size:11px;font-weight:700;color:#33475f}.dc.hot b{color:#0a5a3d;font-size:12px}.dc.cold b{color:#9b1c2e}
+.dc.cur::after{content:"";position:absolute;bottom:-9px;border:6px solid transparent;border-bottom:8px solid #d6334a;border-top:0}
+.legend{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:11px;color:#33475f;padding:14px 4px 0}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.legend .wn{margin-left:auto}.legend select{padding:4px 6px;font-size:11px;width:auto}
+.status{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:#172b45}.pill2{background:#eef4fc;border-radius:99px;padding:6px 12px;font-weight:700}.res-w{background:#e1f6ec;color:#0a5a3d}.res-l{background:#fde3e6;color:#9b1c2e}
+@media(max-width:720px){#zone{position:static;transform:none;flex-direction:row;padding:8px;width:auto!important;right:auto!important}#zone .tb{flex:1}#zone small{display:none}}
+</style><link rel="stylesheet" href="hub.css"><link rel="stylesheet" href="contrast-fix.css"></head>
+<body class="tool manual">
+<div class="top">
+ <div><label>Market</label><select id="mk"></select></div>
+ <div><label>Trade type</label><div class="seg" id="ty"><button data-t="ou" class="on">Over / Under</button><button data-t="eo">Even / Odd</button><button data-t="md">Matches / Differs</button></div></div>
+ <div><label>Stake (USD)</label><div class="stk"><button id="sm" aria-label="Decrease stake">−</button><input id="stk" type="number" min="0.35" max="50" step="0.05" value="1"><button id="sp" aria-label="Increase stake">+</button></div></div>
+ <div><label>Duration</label><select id="dur"></select></div>
+ <span class="badge">Paper trading · virtual money</span>
+</div>
+<div class="chartbox" id="box"><canvas id="cv" aria-label="Live price curve with trade zone"></canvas>
+ <div id="zone"><small id="zl">TRADE ZONE</small><button class="tb g" id="b0"></button><button class="tb r" id="b1"></button></div></div>
+<div class="digrow" id="digs"></div>
+<div class="legend"><span><i style="background:#169c7a"></i>Most frequent</span><span><i style="background:#d6334a"></i>Least frequent</span><span><i style="background:#cfc3f5"></i>Wins on <b id="wl">this contract</b></span>
+ <span class="wn">Window <select id="win"><option>50</option><option selected>100</option><option>200</option><option>500</option></select> ticks</span></div>
+<div class="status" id="st"></div>
+<p class="note">Click a digit to choose the barrier. Each trade settles on the last digit of the tick after your chosen duration. Digits are random, so every contract loses about 5% of its stake on average.</p>
+<script src="config.js"></script>
+<script type="module">
+import {MARKETS,get,onTick,start} from './integration/tick-hub.js';import * as Store from './integration/results-store.js';
+const $=id=>document.getElementById(id),RET=.95,VIS=60,AXIS=66;
+const TYPES={ou:[['over','Over'],['under','Under']],eo:[['even','Even'],['odd','Odd']],md:[['matches','Matches'],['differs','Differs']]};
+const pOf=(k,b)=>({over:(9-b)/10,under:b/10,even:.5,odd:.5,matches:.1,differs:.9}[k]);
+const wins=(k,b,d)=>({over:d>b,under:d<b,even:d%2===0,odd:d%2===1,matches:d===b,differs:d!==b}[k]);
+let type='ou',barrier=3,stake=1,dur=1,winN=100,sym=MARKETS[0].symbol,hl=0,pts=[],gi=0,lastT=0,trades=[],tid=0,lo=null,hi=null,lastMsg='';
+$('mk').innerHTML=MARKETS.map(m=>`<option value="${m.symbol}">${m.name} Index</option>`).join('');
+$('dur').innerHTML=Array.from({length:10},(_,i)=>`<option value="${i+1}">${i+1} tick${i?'s':''}</option>`).join('');
+const needBar=()=>type!=='eo';
+function loadPts(){const q=get(sym).quotes.slice(-200);pts=q.map((v,k)=>({i:k,q:v}));gi=pts.length;lo=hi=null}
+/* ---- trade buttons ---- */
+function sides(){return TYPES[type].map(([k,n])=>{const b=needBar()?barrier:null,p=pOf(k,barrier);return{k,label:needBar()?`${n} ${barrier}`:n,p,win:stake*(RET/p-1)}})}
+function paintBtns(){sides().forEach((s,i)=>{const b=$('b'+i);b.innerHTML=`${s.label}<span>${(s.p*100).toFixed(0)}% chance · win +$${s.win.toFixed(2)}</span>`;b.disabled=pts.length<2});$('wl').textContent=sides()[hl].label}
+function place(i){const s=sides()[i];if(pts.length<2||trades.filter(t=>!t.done).length>=5)return;trades.push({id:++tid,sym,kind:s.k,b:barrier,label:s.label,stake,dur,seen:0,entryI:pts[pts.length-1].i,entryQ:pts[pts.length-1].q,p:s.p,done:false});paintStatus()}
+$('b0').onclick=()=>{hl=0;place(0);paintDigits()};$('b1').onclick=()=>{hl=1;place(1);paintDigits()};
+$('b0').onmouseenter=()=>{hl=0;paintDigits();paintBtns()};$('b1').onmouseenter=()=>{hl=1;paintDigits();paintBtns()};
+/* ---- digit circles ---- */
+function paintDigits(){const d=get(sym).digits,w=d.slice(-winN),n=w.length||1,sh=Array.from({length:10},(_,i)=>w.filter(v=>v===i).length/n*100),mx=Math.max(...sh),mn=Math.min(...sh),last=d[d.length-1],k=sides()[hl].k;
+ $('digs').innerHTML=sh.map((v,i)=>{const cls=['dc',w.length&&v===mx?'hot':'',w.length&&v===mn?'cold':'',i===last?'cur':'',wins(k,barrier,i)?'win':'',needBar()&&i===barrier?'sel':''].join(' ');
+  const col=w.length&&v===mx?'#169c7a':w.length&&v===mn?'#d6334a':'#9aa0b4';
+  return`<div class="${cls}" data-d="${i}" style="--c:${col};--a:${Math.min(v/20,1)*100}%"><div class="ring"><i>${i}</i></div><b>${v.toFixed(1)}%</b></div>`}).join('')}
+$('digs').onclick=e=>{const c=e.target.closest('.dc');if(!c||!needBar())return;let b=+c.dataset.d;if(type==='ou')b=Math.min(8,Math.max(type==='ou'?1:0,b));barrier=b;paintDigits();paintBtns()};
+/* ---- controls ---- */
+$('ty').onclick=e=>{const b=e.target.closest('button');if(!b)return;type=b.dataset.t;hl=0;if(type==='ou')barrier=Math.min(8,Math.max(1,barrier));document.querySelectorAll('#ty button').forEach(x=>x.classList.toggle('on',x===b));paintDigits();paintBtns()};
+$('mk').onchange=()=>{sym=$('mk').value;loadPts();paintDigits();paintBtns()};
+$('dur').onchange=()=>dur=+$('dur').value;$('win').onchange=()=>{winN=+$('win').value;paintDigits()};
+const setStake=v=>{stake=Math.min(50,Math.max(.35,Math.round(v*100)/100));$('stk').value=stake;paintBtns()};
+$('stk').onchange=()=>setStake(+$('stk').value||1);$('sm').onclick=()=>setStake(stake-(stake>5?1:.5));$('sp').onclick=()=>setStake(stake+(stake>=5?1:.5));
+/* ---- ticks and settlement ---- */
+function paintStatus(){const open=trades.filter(t=>!t.done);$('st').innerHTML=open.map(t=>`<span class="pill2">${t.label} · $${t.stake} · ${t.dur-t.seen} tick${t.dur-t.seen>1?'s':''} left</span>`).join('')+(lastMsg||'')}
+onTick(t=>{const d=get(t.symbol).digits,q=get(t.symbol).quotes;
+ trades.forEach(x=>{if(x.done||x.sym!==t.symbol)return;x.seen++;if(x.seen>=x.dur){const dg=d[d.length-1],won=wins(x.kind,x.b,dg),pnl=won?x.stake*(RET/x.p-1):-x.stake;x.done=true;x.won=won;x.pnl=pnl;x.digit=dg;x.settleI=t.symbol===sym?gi:null;
+  Store.recordTrade({source:'manual',label:'Manual '+x.label,family:'Manual Trader',won,stake:x.stake,p:x.p});
+  lastMsg=`<span class="pill2 ${won?'res-w':'res-l'}">${x.label}: last digit ${dg}, ${won?'won +$':'lost -$'}${Math.abs(pnl).toFixed(2)}</span>`}});
+ if(t.symbol===sym){pts.push({i:gi++,q:q[q.length-1]});if(pts.length>400)pts.shift();lastT=performance.now()}
+ if(t.symbol===sym){paintDigits();paintBtns()}paintStatus()});
+/* ---- drawing ---- */
+const cv=$('cv'),c=cv.getContext('2d'),zone=$('zone');
+function draw(){const dpr=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+ c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);const narrow=innerWidth<720,zoneW=narrow?0:Math.max(150,Math.min(230,w*.24)),cx=w-AXIS-zoneW;
+ if(!narrow){zone.style.right=(AXIS+6)+'px';zone.style.width=(zoneW-18)+'px'}
+ if(pts.length<2){c.fillStyle='#52627f';c.font='600 14px Plus Jakarta Sans,Arial';c.textAlign='center';c.fillText('Waiting for live ticks…',w/2,h/2);requestAnimationFrame(draw);return}
+ const vis=pts.slice(-(VIS+2)),len=vis.length,dx=(cx-10)/(VIS-1),p=Math.min(1,(performance.now()-lastT)/260),ease=1-Math.pow(1-p,3),top=22,bot=16;
+ const ys=vis.map(v=>v.q);let a=Math.min(...ys),b=Math.max(...ys);const pad=((b-a)||1)*.14;a-=pad;b+=pad;lo=lo==null?a:lo+(a-lo)*.18;hi=hi==null?b:hi+(b-hi)*.18;
+ const Y=v=>top+(hi-v)/((hi-lo)||1)*(h-top-bot),X=k=>k===len-1?cx:cx-((len-2-k)+ease)*dx,prec=get(sym).precision??2;
+ c.font='600 10px Plus Jakarta Sans,Arial';c.textAlign='left';c.strokeStyle='#eceff5';c.lineWidth=1;c.fillStyle='#6b7a99';
+ for(let i=0;i<5;i++){const v=hi-(hi-lo)*i/4,y=Y(v);c.beginPath();c.moveTo(0,y);c.lineTo(w-AXIS,y);c.stroke();c.fillText(v.toFixed(prec),w-AXIS+6,y+3)}
+ c.fillStyle='#e9f1ff88';c.fillRect(cx+8,0,w-AXIS-cx-8,h);c.setLineDash([4,4]);c.strokeStyle='#9db6d3';c.beginPath();c.moveTo(cx+8,0);c.lineTo(cx+8,h);c.stroke();c.setLineDash([]);
+ const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(124,131,152,.30)');g.addColorStop(1,'rgba(124,131,152,0)');
+ c.beginPath();vis.forEach((v,k)=>{const x=X(k),y=Y(v.q);k?c.lineTo(x,y):c.moveTo(x,y)});c.lineTo(cx,h-bot);c.lineTo(X(0),h-bot);c.closePath();c.fillStyle=g;c.fill();
+ c.beginPath();vis.forEach((v,k)=>{const x=X(k),y=Y(v.q);k?c.lineTo(x,y):c.moveTo(x,y)});c.strokeStyle='#7c8398';c.lineWidth=1.6;c.lineJoin='round';c.stroke();
+ const idx=i=>{const k=i-vis[0].i;return k>=0&&k<len?k:-1};
+ trades.filter(t=>t.sym===sym).forEach(t=>{const k=idx(t.entryI);if(k<0)return;const x=X(k),y=Y(vis[k].q);
+  c.beginPath();c.arc(x,y,6,0,7);c.fillStyle='#fff';c.fill();c.lineWidth=2.5;c.strokeStyle='#0f5fd7';c.stroke();c.fillStyle='#0f5fd7';c.font='700 10px Plus Jakarta Sans,Arial';c.textAlign='center';c.fillText(t.label+' · $'+t.stake,x,t.done?y+22:y-12);
+  if(!t.done){c.fillText((t.dur-t.seen)+' left',x,y+20)}else{const k2=t.settleI!=null?idx(t.settleI):-1;if(k2>=0){const x2=X(k2),y2=Y(vis[k2].q);c.setLineDash([3,3]);c.strokeStyle='#9db6d3';c.beginPath();c.moveTo(x,y);c.lineTo(x2,y2);c.stroke();c.setLineDash([]);
+   c.beginPath();c.arc(x2,y2,7,0,7);c.fillStyle=t.won?'#169c7a':'#d6334a';c.fill();c.fillStyle=t.won?'#0a5a3d':'#9b1c2e';c.font='800 11px Plus Jakarta Sans,Arial';c.fillText((t.pnl>=0?'+':'−')+'$'+Math.abs(t.pnl).toFixed(2)+' · '+t.digit,x2,y2-13)}}});
+ const lv=vis[len-1],ly=Y(lv.q);c.strokeStyle='#10233a';c.lineWidth=1.2;c.beginPath();c.moveTo(cx,ly);c.lineTo(w-AXIS,ly);c.stroke();
+ c.fillStyle='#10233a';c.beginPath();c.roundRect(w-AXIS,ly-10,AXIS-4,20,5);c.fill();c.fillStyle='#fff';c.font='800 11px Plus Jakarta Sans,Arial';c.textAlign='center';c.fillText(lv.q.toFixed(prec),w-AXIS+(AXIS-4)/2,ly+4);
+ c.beginPath();c.arc(cx,ly,5,0,7);c.fillStyle='#fff';c.fill();c.lineWidth=2.4;c.strokeStyle='#10233a';c.stroke();
+ requestAnimationFrame(draw)}
+loadPts();paintDigits();paintBtns();paintStatus();start();requestAnimationFrame(draw);
+setInterval(()=>{const q=get(sym).quotes.length;if(!trades.some(t=>!t.done)&&pts.length<VIS&&q>pts.length+3){loadPts();paintDigits();paintBtns()}},700);
+</script></body></html>

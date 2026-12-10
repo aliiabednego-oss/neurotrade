@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Randomness Inspector</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="app.css">
+<style>.mk{margin-top:14px}.mk h3{margin:0 0 2px;color:#0a2540;font-size:16px}.bars{position:relative;display:flex;gap:6px;align-items:flex-end;height:120px;margin:12px 0 4px;border-bottom:1px solid #cfd8e3}
+.bars i{flex:1;background:#7fb2f5;border-radius:4px 4px 0 0;position:relative;min-height:2px}.bars i.hi{background:#e8624f}.bars i b{position:absolute;top:4px;left:0;right:0;text-align:center;font:800 10px inherit;color:#0a2540}.bars i.hi b{color:#fff}
+.th{position:absolute;left:0;right:0;border-top:2px dashed #c0283d}.th span{position:absolute;right:0;top:-17px;font:700 10px inherit;color:#c0283d;background:#fff;padding:0 3px}
+.lab{display:flex;gap:6px}.lab span{flex:1;text-align:center;font:700 11px inherit;color:#52627f}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:800}.ok{background:#e1f6ec;color:#0a5a3d}.mid{background:#fff1cc;color:#7a4a00}.bad{background:#fde3e6;color:#9b1c2e}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px;font-size:12px;color:#33475f}.stats b{display:block;font-size:15px;color:#10233a}</style><link rel="stylesheet" href="hub.css"><link rel="stylesheet" href="contrast-fix.css"></head>
+<body class="tool"><h1>Randomness Inspector</h1><p class="sub">Tests the live digit stream so you can judge it with data. It cannot prove a feed is fair or unfair, but it shows what the digits actually do.</p>
+<div class="card" id="top"><b id="head">Collecting ticks…</b><p class="note" id="base"></p></div><div id="mks"></div>
+<p class="note">How to read this: with 1,000 random digits, each digit averages 10%, but the busiest digit often passes 11.5% by chance alone. The "expected" figure above comes from simulating truly random digits in your browser. Windows overlap and five markets are checked repeatedly, so an occasional "slightly unusual" reading is normal.</p>
+<script src="config.js"></script>
+<script type="module">
+import {MARKETS,get,onTick,start} from './integration/tick-hub.js';
+const $=id=>document.getElementById(id),KEY='nt.inspector.v1',TH=11.5;
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return{}}};let log=load();
+/* chi-square upper tail (df=9) via the regularised incomplete gamma function */
+function gammq(a,x){if(x<=0)return 1;const gl=Math.log(Math.sqrt(2*Math.PI)*0+1);let lg=0;{const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.1208650973866179e-2,-.5395239384953e-5];let y=a,t=a+5.5;t-=(a+.5)*Math.log(t);let s=1.000000000190015;for(const k of c)s+=k/++y;lg=-t+Math.log(2.5066282746310005*s/a)}
+ if(x<a+1){let ap=a,sum=1/a,del=sum;for(let n=0;n<200;n++){ap++;del*=x/ap;sum+=del;if(Math.abs(del)<Math.abs(sum)*1e-10)break}return 1-sum*Math.exp(-x+a*Math.log(x)-lg)}
+ let b=x+1-a,c=1e300,d=1/b,h=d;for(let i=1;i<200;i++){const an=-i*(i-a);b+=2;d=an*d+b;if(Math.abs(d)<1e-300)d=1e-300;c=b+an/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const dl=d*c;h*=dl;if(Math.abs(dl-1)<1e-10)break}return Math.exp(-x+a*Math.log(x)-lg)*h}
+/* what fair random digits do: simulate 1,500 windows of 1,000 digits */
+let baseRate=null;setTimeout(()=>{let over=0,W=1500;for(let w=0;w<W;w++){const c=new Array(10).fill(0);for(let i=0;i<1000;i++)c[Math.floor(Math.random()*10)]++;if(Math.max(...c)/10>=TH)over++}baseRate=over/W*100;paint()},50);
+$('mks').innerHTML=MARKETS.map(m=>`<div class="card mk" id="m_${m.symbol}"></div>`).join('');
+function stat(sym){const d=get(sym).digits.slice(-1000),n=d.length;if(n<100)return null;const c=new Array(10).fill(0);d.forEach(v=>c[v]++);const e=n/10,chi=c.reduce((a,o)=>a+(o-e)*(o-e)/e,0),p=gammq(4.5,chi/2);let run=1,best=1;for(let i=1;i<n;i++){run=d[i]===d[i-1]?run+1:1;best=Math.max(best,run)}return{n,c,chi,p,mx:Math.max(...c)/n*100,best}}
+function paint(){let unusual=0,have=0;
+ MARKETS.forEach(m=>{const s=stat(m.symbol),el=$('m_'+m.symbol);if(!s){el.innerHTML=`<h3>${m.name}</h3><p class="note">Waiting for ticks…</p>`;return}have++;
+  const v=s.p>=.05?['Looks random','ok']:s.p>=.01?['Slightly unusual','mid']:['Unusual, keep watching','bad'];if(s.p<.01)unusual++;
+  const L=log[m.symbol]||{w:0,o:0},rate=L.w?(L.o/L.w*100).toFixed(0)+'%':'n/a';
+  el.innerHTML=`<h3>${m.name} <span class="tag ${v[1]}">${v[0]}</span></h3><div class="bars">${s.c.map((o,i)=>{const pc=o/s.n*100;return`<i class="${pc>=TH?'hi':''}" style="height:${Math.min(100,pc/20*100)}%"><b>${pc.toFixed(1)}</b></i>`}).join('')}<div class="th" style="bottom:${TH/20*100}%"><span>${TH}%</span></div></div><div class="lab">${s.c.map((_,i)=>`<span>${i}</span>`).join('')}</div>
+  <div class="stats"><div><b>${s.n}</b>ticks tested</div><div><b>${s.mx.toFixed(1)}%</b>busiest digit</div><div><b>${s.p.toFixed(3)}</b>chi-square p-value</div><div><b>${s.best}</b>longest same-digit run</div><div><b>${rate}</b>windows over ${TH}% (${L.w} sampled)</div></div>`});
+ $('head').textContent=!have?'Collecting ticks…':unusual?`${unusual} of ${have} markets look unusual right now. Keep watching before drawing a conclusion.`:`All ${have} markets look consistent with random digits right now.`;
+ $('base').textContent=baseRate==null?'Simulating fair random digits for comparison…':`For truly random digits, about ${baseRate.toFixed(0)}% of 1,000-tick windows have at least one digit above ${TH}%. Compare that with each market below.`}
+const cnt={};onTick(t=>{const k=t.symbol;cnt[k]=(cnt[k]||0)+1;if(cnt[k]%50===0){const d=get(k).digits;if(d.length>=1000){const c=new Array(10).fill(0);d.slice(-1000).forEach(v=>c[v]++);const L=log[k]||(log[k]={w:0,o:0});L.w++;if(Math.max(...c)/10>=TH)L.o++;try{localStorage.setItem(KEY,JSON.stringify(log))}catch{}}}if(cnt[k]%5===0)paint()});
+start();setInterval(paint,3000);paint();
+</script></body></html>

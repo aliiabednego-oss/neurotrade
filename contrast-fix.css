@@ -1,0 +1,60 @@
+
+/* ---- Fixed contrast corrections (generated from measured colours; static) ---- */
+html body:not(#a):not(#b) .analytics-kpi b{color:rgb(159,98,0)!important}
+html body:not(#a):not(#b) .analytics-kpi b.live-last-digit{color:rgb(159,98,0)!important}
+html body:not(#a):not(#b) .bar h2{color:rgb(104,118,131)!important}
+html body:not(#a):not(#b) .bm-art text{color:rgb(110,117,114)!important}
+html body:not(#a):not(#b) .bm-card span.bm-chip{color:rgb(11,130,116)!important}
+html body:not(#a):not(#b) .callout b{color:rgb(108,114,111)!important}
+html body:not(#a):not(#b) .candle-panel p.note{color:rgb(106,118,133)!important}
+html body:not(#a):not(#b) .contract-type b{color:rgb(11,127,114)!important}
+html body:not(#a):not(#b) .cta-band h2{color:rgb(136,142,139)!important}
+html body:not(#a):not(#b) .cta-band p{color:rgb(130,143,137)!important}
+html body:not(#a):not(#b) .desk-account-note small{color:rgb(116,130,146)!important}
+html body:not(#a):not(#b) .desk-date span{color:rgb(100,120,109)!important}
+html body:not(#a):not(#b) .desk-market-name small{color:rgb(141,152,165)!important}
+html body:not(#a):not(#b) .digit-contract-explorer div.digit-subheading{color:rgb(159,98,0)!important}
+html body:not(#a):not(#b) .digits span{color:rgb(108,114,111)!important}
+html body:not(#a):not(#b) .dist-item small{color:rgb(103,118,136)!important}
+html body:not(#a):not(#b) .faq summary{color:rgb(110,117,114)!important}
+html body:not(#a):not(#b) .lesson p.mini{color:rgb(103,120,112)!important}
+html body:not(#a):not(#b) .lh h2{color:rgb(11,130,116)!important}
+html body:not(#a):not(#b) .line b{color:rgb(108,114,111)!important}
+html body:not(#a):not(#b) .line span{color:rgb(108,114,111)!important}
+html body:not(#a):not(#b) .market-coins span{color:rgb(140,112,48)!important}
+html body:not(#a):not(#b) .note-line a.link{color:rgb(69,128,107)!important}
+html body:not(#a):not(#b) .note-line b{color:rgb(107,117,112)!important}
+html body:not(#a):not(#b) .panel div.digit-subheading{color:rgb(166,102,0)!important}
+html body:not(#a):not(#b) .panel div.empty-state{color:rgb(95,119,145)!important}
+html body:not(#a):not(#b) .pb h3{color:rgb(11,130,116)!important}
+html body:not(#a):not(#b) .post-card a.link{color:rgb(69,128,107)!important}
+html body:not(#a):not(#b) .preview-metrics small{color:rgb(124,137,131)!important}
+html body:not(#a):not(#b) .sec a.btn.btn-line{color:rgb(69,128,107)!important}
+html body:not(#a):not(#b) .sec span.ex{color:rgb(11,130,116)!important}
+html body:not(#a):not(#b) .sec span.kicker{color:rgb(11,130,116)!important}
+html body:not(#a):not(#b) .stat b{color:rgb(11,130,116)!important}
+html body:not(#a):not(#b) .warning b{color:rgb(136,145,142)!important}
+html body:not(#a):not(#b) button.bot-tab.is-on{color:rgb(130,143,157)!important}
+html body:not(#a):not(#b) button.secondary-btn{color:rgb(166,102,0)!important}
+html body:not(#a):not(#b) div.callout{color:rgb(108,114,111)!important}
+html body:not(#a):not(#b) div.eyebrow{color:rgb(50,123,171)!important}
+html body:not(#a):not(#b) div.n{color:rgb(11,130,116)!important}
+html body:not(#a):not(#b) div.warning{color:rgb(136,145,142)!important}
+html body:not(#a):not(#b) footer.terminal-footer{color:rgb(100,117,139)!important}
+html body:not(#a):not(#b) span.desk-eyebrow{color:rgb(52,130,99)!important}
+html body:not(#a):not(#b) span.digit-tape-empty{color:rgb(255,255,255)!important}
+html body:not(#a):not(#b) span.flow-node-icon{color:rgb(152,162,174)!important}
+html body:not(#a):not(#b) span.hit{color:rgb(240,241,241)!important}
+/* hand-set rules for state-dependent elements */
+html body:not(#a):not(#b) .bot-tab:not(.is-on) em,html body:not(#a):not(#b) .bot-tab:not(.is-on){color:#17304a!important}
+html body:not(#a):not(#b) .bot-tab.is-on,html body:not(#a):not(#b) .bot-tab.is-on em{color:#fff!important}
+html body:not(#a):not(#b) span.digit-tape-empty{color:#241500!important}
+html body:not(#a):not(#b) .digit-subheading{color:#7a4a00!important}
+html body:not(#a):not(#b) .cols a,html body:not(#a):not(#b) .wrap a:not([class*="btn"]):not(.brand){color:#0a5a3d!important}
+html body:not(#a):not(#b) .clean .stat small{color:#33475f!important}
+html body.lab-light:not(#a):not(#b) .stat small{color:#bcd3c9!important}
+html body:not(#a):not(#b) a.btn-blue,html body:not(#a):not(#b) a.btn-blue:hover{color:#fff!important}
+html body:not(#a):not(#b) a.btn-line{color:#0a5a3d!important}
+html body:not(#a):not(#b) .riskbar a,html body:not(#a):not(#b) .riskbar .wrap a:not([class*="btn"]):not(.brand){color:#ffd9a8!important}
+html body:not(#a):not(#b) .digit-contract-explorer div.digit-subheading{color:#7a4a00!important}
+html body:not(#a):not(#b) .side-btn span{color:#fff!important}

@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NeuroTrade</title><link rel="icon" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css"></head>
+<body class="app">
+<nav class="topnav" id="nav" aria-label="Main"></nav>
+<div class="stage"><iframe id="view" title="Workspace" allow="microphone"></iframe>
+<aside class="side" id="side"><button class="tog" id="tog" aria-label="Toggle summary">»</button>
+<div class="tabs" id="tabs"><button class="on" data-t="s">Summary</button><button data-t="t">Transactions</button><button data-t="j">Journal</button></div>
+<div class="sbody" id="sbody"></div></aside></div>
+<div class="foot"><i></i><span id="clock"></span></div>
+<a class="risk-fab" href="risk.html" target="_blank" rel="noopener">Risk Disclaimer</a>
+<script>
+const IC={d:'<path d="M3 11l9-8 9 8v10H3z"/>',b:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',t:'<rect x="4" y="8" width="16" height="11" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01"/>',k:'<path d="M3 20h18M5 16l4-5 4 3 6-8"/>',a:'<path d="M9 3c-3 0-5 2-5 5 0 2 1 3 1 4s-1 2-1 4c0 2 2 4 5 4M15 3c3 0 5 2 5 5 0 2-1 3-1 4s1 2 1 4c0 2-2 4-5 4M12 3v18"/>',s:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',c:'<path d="M3 20h18M6 20V10M12 20V4M18 20v-7"/>',r:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2"/>',m:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>',v:'<path d="M4 18l5-7 4 4 7-10"/>',g:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',p:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',i:'<path d="M3 12h4l2-6 4 12 2-6h6"/>'};
+const ROUTES=[['dashboard','Dashboard','d','terminal.html?embed=1'],['builder','Bot Builder','b','bot-studio.html?embed=1'],['bots','Trading Bots','t','terminal.html?embed=1#bots'],['agent','AI Agent','g','agent.html'],['bulk','Bulk Trader','k','bulk.html'],['proai','Pro AI','a','proai.html'],['analysis','Analysis Tool','s','terminal.html?embed=1#ai-scanner'],['charts','Charts','c','terminal.html?embed=1#candles'],['risk','Risk Calculator','r','risk-calculator.html'],['manual','Manual Trader','m','manual.html'],['proof','Proof Cards','p','proof.html'],['inspector','Randomness Inspector','i','inspector.html'],['tv','TradingView','v','tv.html']];
+const $=id=>document.getElementById(id),view=$('view');
+$('nav').innerHTML=ROUTES.map(r=>`<a href="#${r[0]}" data-r="${r[0]}"><svg viewBox="0 0 24 24">${IC[r[2]]}</svg>${r[1]}</a>`).join('');
+function go(){const id=(location.hash||'#dashboard').slice(1),r=ROUTES.find(x=>x[0]===id)||ROUTES[0];
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===r[0]));
+ const next=new URL(r[3],location.href).href;if(view.src!==next){view.src=r[3]}else if(r[3].includes('#')){try{view.contentWindow.location.hash=r[3].split('#')[1]}catch(e){}}
+ document.title=r[1]+' · NeuroTrade'}
+addEventListener('hashchange',go);go();
+/* Summary panel reads the shared paper-trade scorecards (same browser storage the bots write to) */
+const KEY='tradevanta.results.v1';let tab='s';
+const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')||{sources:{},trades:[]}}catch{return{sources:{},trades:[]}}};
+const m=v=>(v<0?'-':'')+Math.abs(v).toFixed(2);
+function draw(){const db=read(),S=Object.values(db.sources||{}),n=S.reduce((a,s)=>a+(s.n||0),0),w=S.reduce((a,s)=>a+(s.wins||0),0),st=S.reduce((a,s)=>a+(s.stake||0),0),pl=S.reduce((a,s)=>a+(s.pnl||0),0),b=$('sbody');
+ if(tab==='s')b.innerHTML=(n?'':'<div class="empty">When you’re ready to trade, run a paper bot or place a paper trade.<br>Your results will be tracked here.</div>')+`<div class="kpis"><div><b>Total stake</b><span>${m(st)} USD</span></div><div><b>Total payout</b><span>${m(st+pl)} USD</span></div><div><b>No. of runs</b><span>${n}</span></div><div><b>Contracts lost</b><span>${n-w}</span></div><div><b>Contracts won</b><span>${w}</span></div><div><b>Total profit/loss</b><span class="${pl>=0?'w':'l'}">${m(pl)} USD</span></div></div><p class="note">Paper trading only. Amounts are virtual, using a 95% average return.</p><button class="reset" id="reset">Reset</button>`;
+ else if(tab==='t')b.innerHTML=db.trades.length?`<table class="tx">${db.trades.slice(0,40).map(t=>`<tr><td>${new Date(t.time).toLocaleTimeString()}</td><td>${t.label}</td><td>${t.stake}</td><td class="${t.won?'w':'l'}">${t.pnl>0?'+':''}${t.pnl}</td></tr>`).join('')}</table>`:'<div class="empty">No paper trades yet.</div>';
+ else b.innerHTML=db.trades.length?db.trades.slice(0,40).map(t=>`<p class="note">${new Date(t.time).toLocaleTimeString()} · ${t.label} · ${t.won?'won':'lost'} ${Math.abs(t.pnl)} USD (paper)</p>`).join(''):'<div class="empty">Journal is empty.</div>';
+ const r=$('reset');if(r)r.onclick=()=>{if(confirm('Clear all paper-trade scorecards? This cannot be undone.')){localStorage.removeItem(KEY);view.contentWindow.location.reload();setTimeout(draw,600)}}}
+$('tabs').onclick=e=>{const t=e.target.closest('button');if(!t)return;tab=t.dataset.t;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===t));draw()};
+$('tog').onclick=()=>{$('side').classList.toggle('shut');$('tog').textContent=$('side').classList.contains('shut')?'«':'»'};
+addEventListener('storage',draw);setInterval(draw,1500);draw();
+const clk=()=>{$('clock').textContent=new Date().toISOString().replace('T',' ').slice(0,19)+' GMT'};clk();setInterval(clk,1000);
+</script></body></html>

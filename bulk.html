@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bulk Trader</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="hub.css"><link rel="stylesheet" href="contrast-fix.css"></head>
+<body class="tool"><h1>Bulk Trader (paper)</h1><p class="sub">Place several virtual contracts at once on live ticks. Bulk trades share one outcome, so they speed up wins and losses alike.</p>
+<div class="row"><div><label>Market</label><select id="mk"></select></div><div><label>Trade type</label><select id="ty"><option value="eo">Even / Odd</option><option value="ou">Over / Under</option><option value="md">Matches / Differs</option></select></div><div id="bw" hidden><label id="bl">Barrier digit</label><select id="br"></select></div></div>
+<label>Number of ticks in the distribution</label><input id="win" type="number" min="50" max="1000" value="1000">
+<div class="cur"><small>CURRENT TICK</small><b id="cur">Loading…</b></div><div class="digs" id="digs"></div>
+<div class="row"><div><label>Ticks per contract</label><input id="dur" type="number" min="1" max="10" value="1"></div><div><label>Stake (USD)</label><input id="stk" type="number" min="0.35" step="0.05" value="0.5"></div><div><label>Contracts per click</label><input id="cnt" type="number" min="1" max="20" value="1"></div></div>
+<div class="sides"><button class="side-btn g" id="a"><span id="an">Even</span><span id="ap">0.00%</span></button><button class="side-btn r" id="b"><span id="bn">Odd</span><span id="bp">0.00%</span></button></div>
+<p class="note" id="res">Paper trading only. Percentages show how often each outcome appeared in the window; they do not predict the next tick.</p>
+<script src="config.js"></script>
+<script type="module">
+import {MARKETS,get,onTick,start} from './integration/tick-hub.js';import * as Store from './integration/results-store.js';
+const $=id=>document.getElementById(id);$('mk').innerHTML=MARKETS.map(m=>`<option value="${m.symbol}">${m.name} Index</option>`).join('');
+$('br').innerHTML=Array.from({length:10},(_,i)=>`<option>${i}</option>`).join('');$('br').value=5;
+const T={eo:[['Even','even'],['Odd','odd']],ou:[['Over','over'],['Under','under']],md:[['Matches','matches'],['Differs','differs']]};
+const ok=(k,d,b)=>({even:d%2===0,odd:d%2===1,over:d>b,under:d<b,matches:d===b,differs:d!==b}[k]);
+const pOf=(k,b)=>({even:.5,odd:.5,over:(9-b)/10,under:b/10,matches:.1,differs:.9}[k]);
+let pend=[];
+function ui(){const t=T[$('ty').value];$('an').textContent=t[0][0];$('bn').textContent=t[1][0];$('bw').hidden=$('ty').value==='eo';
+ let lo=0,hi=9;if($('ty').value==='ou'){lo=1;hi=8}$('br').innerHTML=Array.from({length:hi-lo+1},(_,i)=>`<option>${lo+i}</option>`).join('');if(+$('br').value<lo||+$('br').value>hi)$('br').value=Math.min(hi,Math.max(lo,5));paint()}
+function paint(){const d=get($('mk').value),w=Math.max(50,Math.min(1000,+$('win').value||1000)),x=d.digits.slice(-w),n=x.length||1,b=+$('br').value;
+ const sh=Array.from({length:10},(_,i)=>x.filter(v=>v===i).length/n*100),mx=Math.max(...sh),last=x[x.length-1];
+ $('digs').innerHTML=sh.map((v,i)=>`<div class="dg${v===mx&&x.length?' hot':''}${i===last?' now':''}">${i}<small>${v.toFixed(2)}%</small></div>`).join('');
+ $('cur').textContent=d.quotes.length?d.quotes[d.quotes.length-1].toFixed(d.precision):'Loading…';
+ const t=T[$('ty').value];[['ap',0],['bp',1]].forEach(([id,i])=>{$(id).textContent=(x.length?x.filter(v=>ok(t[i][1],v,b)).length/n*100:0).toFixed(2)+'%'})}
+function place(i){const d=get($('mk').value);if(!d.digits.length){$('res').textContent='Waiting for live ticks…';return}
+ const kind=T[$('ty').value][i][1],b=+$('br').value,dur=Math.max(1,Math.min(10,+$('dur').value||1)),stake=Math.max(.35,+$('stk').value||.5),cnt=Math.max(1,Math.min(20,+$('cnt').value||1));
+ pend.push({sym:$('mk').value,kind,b,dur,stake,cnt,seen:0});$('res').textContent=`Placed ${cnt} paper contract${cnt>1?'s':''} (${T[$('ty').value][i][0]}). Settles after ${dur} tick${dur>1?'s':''}.`}
+$('a').onclick=()=>place(0);$('b').onclick=()=>place(1);['mk','ty','br','win'].forEach(i=>$(i).onchange=ui);
+onTick(t=>{pend=pend.filter(p=>{if(p.sym!==t.symbol)return true;if(++p.seen<p.dur)return true;const d=get(p.sym).digits.slice(-1)[0],won=ok(p.kind,d,p.b);
+ for(let i=0;i<p.cnt;i++)Store.recordTrade({source:'bulk',label:'Bulk '+p.kind,family:'Bulk Trader',won,stake:p.stake,p:pOf(p.kind,p.b)});
+ $('res').textContent=`Last digit ${d}: ${p.cnt} contract${p.cnt>1?'s':''} ${won?'won':'lost'} (paper).`;return false});paint()});
+ui();start();
+</script></body></html>

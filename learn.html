@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interactive lessons: digit trading basics | NeuroTrade</title>
+<meta name="description" content="Three short interactive lessons: what the last digit is, why the house edge exists and why streaks do not predict the next tick. Free, no sign-up.">
+<meta property="og:title" content="Interactive lessons: digit trading basics | NeuroTrade"><meta property="og:description" content="Three short interactive lessons: what the last digit is, why the house edge exists and why streaks do not predict the next tick. Free, no sign-up."><meta property="og:type" content="website">
+<meta name="theme-color" content="#0a2540">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/favicon.svg">
+<link rel="stylesheet" href="clean.css">
+<link rel="icon" type="image/svg+xml" href="assets/neurotrade-icon.svg">
+<link rel="stylesheet" href="hub.css"><link rel="stylesheet" href="contrast-fix.css"></head>
+<body class="clean">
+<div class="top">
+<div class="riskbar" role="note"><div class="wrap"><i aria-hidden="true">!</i><span><b>High risk warning.</b> Binary options and digit trading carry a high risk of losing your whole stake. Never trade money you cannot afford to lose.</span><a href="risk.html">Risk disclosure</a></div></div>
+<header class="nav"><div class="wrap">
+<a class="brand" href="home.html" aria-label="NeuroTrade home"><img class="brand-logo-img" src="assets/neurotrade-logo.svg" alt="NeuroTrade — Scan • Analyse • Trade • Grow"> </a>
+<nav id="mainNav" aria-label="Main"><a href="index.html#get-started">Get started</a><a href="index.html#platform">Platform</a><a href="indicators.html">Tools</a><a href="learn.html" aria-current="page">Lessons</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a></nav>
+<a class="btn btn-blue btn-sm cta" href="terminal.html">Open workspace</a>
+<button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav">Menu</button>
+</div></header>
+</div>
+<main>
+<div class="phead"><div class="wrap"><h1>Interactive lessons</h1><p>A map of binary options, then three hands-on lessons. No sign-up, no real money.</p>
+<div class="progress" id="prog" aria-label="Lesson progress"><i></i><i></i><i></i><span id="progText">0 of 3 lessons completed</span></div></div></div>
+<section class="sec" style="padding-top:50px"><div class="wrap">
+
+<section class="lesson" id="binary-map"><div class="lh"><h2>Binary options map</h2></div><p>Every binary option is a yes-or-no bet on where the price ends up. Six common types:</p><div class="bm-grid"><article class="bm-card" style="--bc:#0b5cff"><div class="bm-art"><svg viewBox="0 0 220 120" role="img" aria-label="Diagram of rf"><rect x="10" y="12" width="200" height="60" fill="#0b5cff" fill-opacity=".10"/><line x1="10" x2="210" y1="72" y2="72" stroke="#0b5cff" stroke-dasharray="4 3"/><polyline points="10,72 34,64 58,78 82,60 106,70 130,52 154,60 178,44 206,36" fill="none" stroke="#33425f" stroke-width="2.4"/><circle cx="10" cy="72" r="5" fill="#0b5cff"/><text x="14" y="90" font-size="10" fill="#0b5cff" font-weight="700">Entry</text><text x="206" y="26" font-size="10" text-anchor="end" fill="#0b5cff" font-weight="700">Rise wins</text></svg></div><div class="bm-body"><h3>Rise / Fall</h3><p>Win if the price ends higher or lower than where you entered.</p><span class="bm-chip">Paper desk + bots</span></div></article><article class="bm-card" style="--bc:#6d3df2"><div class="bm-art"><svg viewBox="0 0 220 120" role="img" aria-label="Diagram of hl"><rect x="10" y="12" width="200" height="36" fill="#6d3df2" fill-opacity=".10"/><line x1="10" x2="210" y1="48" y2="48" stroke="#6d3df2" stroke-width="2" stroke-dasharray="5 3"/><polyline points="10,72 34,64 58,78 82,60 106,70 130,52 154,60 178,44 206,36" fill="none" stroke="#33425f" stroke-width="2.4"/><circle cx="10" cy="72" r="5" fill="#33425f"/><text x="206" y="26" font-size="10" text-anchor="end" fill="#6d3df2" font-weight="700">Higher wins</text><text x="14" y="44" font-size="10" fill="#6d3df2" font-weight="700">Barrier</text></svg></div><div class="bm-body"><h3>Higher / Lower</h3><p>Win if the price ends above or below a barrier you choose.</p><span class="bm-chip">Guide only</span></div></article><article class="bm-card" style="--bc:#0e9f8e"><div class="bm-art"><svg viewBox="0 0 220 120" role="img" aria-label="Diagram of touch"><line x1="10" x2="210" y1="38" y2="38" stroke="#0e9f8e" stroke-width="2" stroke-dasharray="5 3"/><polyline points="10,80 40,70 70,76 100,56 124,38 150,50 180,60 206,68" fill="none" stroke="#33425f" stroke-width="2.4"/><circle cx="124" cy="38" r="6" fill="#0e9f8e"/><text x="206" y="30" font-size="10" text-anchor="end" fill="#0e9f8e" font-weight="700">Touch wins</text><text x="14" y="34" font-size="10" fill="#0e9f8e" font-weight="700">Barrier</text></svg></div><div class="bm-body"><h3>Touch / No Touch</h3><p>Win if the price touches a barrier before expiry (or never does).</p><span class="bm-chip">Guide only</span></div></article><article class="bm-card" style="--bc:#d6336c"><div class="bm-art"><svg viewBox="0 0 220 120" role="img" aria-label="Diagram of ends"><rect x="10" y="44" width="200" height="40" fill="#d6336c" fill-opacity=".12"/><line x1="10" x2="210" y1="44" y2="44" stroke="#d6336c" stroke-dasharray="5 3"/><line x1="10" x2="210" y1="84" y2="84" stroke="#d6336c" stroke-dasharray="5 3"/><polyline points="10,70 36,50 62,86 90,40 120,78 150,56 178,66 206,60" fill="none" stroke="#33425f" stroke-width="2.4"/><circle cx="206" cy="60" r="5" fill="#d6336c"/><text x="14" y="38" font-size="10" fill="#d6336c" font-weight="700">Ends Between wins if the end is inside</text></svg></div><div class="bm-body"><h3>Ends Between / Outside</h3><p>Win if the final price lands inside or outside two barriers.</p><span class="bm-chip">Guide only</span></div></article><article class="bm-card" style="--bc:#e08a00"><div class="bm-art"><svg viewBox="0 0 220 120" role="img" aria-label="Diagram of stays"><rect x="10" y="40" width="200" height="46" fill="#e08a00" fill-opacity=".14"/><line x1="10" x2="210" y1="40" y2="40" stroke="#e08a00" stroke-width="2" stroke-dasharray="5 3"/><line x1="10" x2="210" y1="86" y2="86" stroke="#e08a00" stroke-width="2" stroke-dasharray="5 3"/><polyline points="10,64 36,58 62,70 90,56 120,68 150,58 178,66 206,60" fill="none" stroke="#33425f" stroke-width="2.4"/><text x="14" y="34" font-size="10" fill="#e08a00" font-weight="700">Stays Between wins if it never leaves</text></svg></div><div class="bm-body"><h3>Stays Between / Goes Outside</h3><p>Win if the price stays inside two barriers the whole time (or leaves).</p><span class="bm-chip">Guide only</span></div></article><article class="bm-card" style="--bc:#16a34a"><div class="bm-art"><svg viewBox="0 0 220 120" role="img" aria-label="Diagram of digits"><rect x="12" y="34" width="16" height="30" rx="4" fill="#e4eaf6"/><text x="20" y="54" font-size="11" text-anchor="middle" fill="#8a97b3" font-weight="700">0</text><rect x="32" y="34" width="16" height="30" rx="4" fill="#e4eaf6"/><text x="40" y="54" font-size="11" text-anchor="middle" fill="#8a97b3" font-weight="700">1</text><rect x="52" y="34" width="16" height="30" rx="4" fill="#e4eaf6"/><text x="60" y="54" font-size="11" text-anchor="middle" fill="#8a97b3" font-weight="700">2</text><rect x="72" y="34" width="16" height="30" rx="4" fill="#e4eaf6"/><text x="80" y="54" font-size="11" text-anchor="middle" fill="#8a97b3" font-weight="700">3</text><rect x="92" y="34" width="16" height="30" rx="4" fill="#16a34a"/><text x="100" y="54" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">4</text><rect x="112" y="34" width="16" height="30" rx="4" fill="#16a34a"/><text x="120" y="54" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">5</text><rect x="132" y="34" width="16" height="30" rx="4" fill="#16a34a"/><text x="140" y="54" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">6</text><rect x="152" y="34" width="16" height="30" rx="4" fill="#16a34a"/><text x="160" y="54" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">7</text><rect x="172" y="34" width="16" height="30" rx="4" fill="#16a34a"/><text x="180" y="54" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">8</text><rect x="192" y="34" width="16" height="30" rx="4" fill="#16a34a"/><text x="200" y="54" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">9</text><text x="12" y="88" font-size="10" fill="#16a34a" font-weight="700">Last digit decides: Over 3 wins on 4 to 9</text></svg></div><div class="bm-body"><h3>Digits</h3><p>Matches/Differs, Even/Odd and Over/Under on the last digit.</p><span class="bm-chip">Paper desk + 29 bots</span></div></article></div><p class="mini" style="margin-top:14px">Binary options carry a high risk of losing your whole stake. NeuroTrade simulates digits and Rise/Fall; the others are explained so you know what you are buying.</p></section>
+
+<section class="lesson" id="lesson-digits">
+<div class="lh"><h2>1. What is the last digit?</h2><span class="done" id="done-digits">Not completed</span></div>
+<p>Digit contracts ignore the price movement and look only at the very last digit of the price at the end of the contract. In 6123.45, that digit is 5. Try it.</p>
+<div class="lab">
+<div class="row"><label>Type a price<input id="l1price" value="2216.29" inputmode="decimal" aria-describedby="l1explain"></label><div><button class="btn btn-blue btn-sm" id="l1roll" type="button">Roll 20 random ticks</button></div></div>
+<div class="digits" id="l1digits" aria-live="polite"></div>
+<p id="l1explain" style="margin:0;color:var(--sub)"></p>
+<div class="chips" id="l1chips" aria-label="Last digits of 20 random ticks"></div>
+<p id="l1note" style="margin:0;color:var(--sub)"></p>
+</div>
+<div class="quiz" data-lesson="digits" data-good="Correct. Only the last digit counts, so the answer is 5." data-bad="Not quite. Look at the very last digit of the price, the one after the decimal point."><h3>Quick check: a tick arrives at 6123.45. Which digit settles an Over/Under contract?</h3><div class="opts"><button type="button" data-ok="0">6</button><button type="button" data-ok="0">4</button><button type="button" data-ok="1">5</button><button type="button" data-ok="0">3</button></div><p class="fb" role="status" aria-live="polite"></p></div>
+</section>
+
+<section class="lesson" id="lesson-edge">
+<div class="lh"><h2>2. Why the house edge exists</h2><span class="done" id="done-edge">Not completed</span></div>
+<p>A fair contract would pay you your stake divided by your win chance. Real contracts pay less, because the provider builds in a margin. This lab uses a 95% average return, a typical order of magnitude. Real payouts vary by market and duration, so always read the payout on the contract.</p>
+<div class="lab">
+<div class="row">
+<label>Contract<select id="l2kind"><option value="over">Over barrier</option><option value="under">Under barrier</option><option value="even">Even</option><option value="matches">Matches</option><option value="differs">Differs</option></select></label>
+<label>Barrier digit<select id="l2b"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+<label>Stake ($)<input id="l2stake" type="number" min="0.35" step="0.05" value="1"></label>
+<label>Number of trades<input id="l2n" type="number" min="1" max="10000" value="100"></label>
+</div>
+<div class="stats">
+<div class="stat"><small>Chance to win</small><b id="l2p">—</b></div>
+<div class="stat"><small>Payout if you win</small><b id="l2pay">—</b></div>
+<div class="stat"><small>Fair payout (no margin)</small><b id="l2fair">—</b></div>
+<div class="stat"><small>Total staked</small><b id="l2staked">—</b></div>
+<div class="stat"><small>Expected result</small><b id="l2exp">—</b></div>
+</div>
+<div><small style="font-weight:700">Of every $100 you stake, about $95 comes back on average</small><div class="bar2" aria-hidden="true"><i id="l2bar" style="width:95%"></i></div></div>
+</div>
+<div class="quiz" data-lesson="edge" data-good="Correct. A high win rate means small wins. One loss can cancel many wins, and the margin keeps the average below zero." data-bad="Not quite. Change the contract to Differs above and compare the payout with the stake. The expected result is still negative."><h3>Quick check: a contract wins 90% of the time. What best describes it?</h3><div class="opts"><button type="button" data-ok="0">Safe, because it wins so often</button><button type="button" data-ok="1">Still loses on average: each win pays little and the margin is built in</button><button type="button" data-ok="0">Profitable if you stay disciplined</button></div><p class="fb" role="status" aria-live="polite"></p></div>
+</section>
+
+<section class="lesson" id="lesson-streaks">
+<div class="lh"><h2>3. Why streaks do not predict the next tick</h2><span class="done" id="done-streaks">Not completed</span></div>
+<p>After several losses, it feels like a win must be “due”. Digits have no memory. This lab generates 20,000 random digits and checks what happens after a streak of even or odd digits.</p>
+<div class="lab">
+<div class="row"><label>Streak length<select id="l3n"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select></label><div><button class="btn btn-blue btn-sm" id="l3run" type="button">Simulate 20,000 digits</button></div></div>
+<div class="stats">
+<div class="stat"><small>Streaks found</small><b id="l3cases">—</b></div>
+<div class="stat"><small>Next digit continued the streak</small><b id="l3pct">—</b></div>
+<div class="stat"><small>Even digits overall</small><b id="l3base">—</b></div>
+</div>
+<div class="cmp" aria-hidden="true">
+<div class="line"><span>Streak continues</span><div class="track"><i id="l3b1" style="width:0"></i></div><b id="l3b1v">—</b></div>
+<div class="line"><span>Streak breaks</span><div class="track"><i class="k" id="l3b2" style="width:0"></i></div><b id="l3b2v">—</b></div>
+</div>
+<p id="l3text" style="margin:0;color:var(--sub)" role="status" aria-live="polite">Press the button to run the experiment.</p>
+</div>
+<div class="quiz" data-lesson="streaks" data-good="Correct. The next digit is independent of the last ones, so the chance has not changed." data-bad="Not quite. Run the simulation above and compare the streak result with 50%."><h3>Quick check: a coin-flip-style digit contract has lost 6 times in a row. The next trade is…</h3><div class="opts"><button type="button" data-ok="0">More likely to win</button><button type="button" data-ok="1">About as likely to win as any other trade</button><button type="button" data-ok="0">Less likely to win</button></div><p class="fb" role="status" aria-live="polite"></p></div>
+</section>
+
+<div class="note-line"><b>Next step:</b> put it into practice with paper trades in the <a class="link" href="terminal.html">workspace</a>, or read the <a class="link" href="blog.html">guides</a>.</div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="cols">
+<div><a class="brand" href="home.html"><img class="brand-logo-img" src="assets/neurotrade-logo.svg" alt="NeuroTrade — Scan • Analyse • Trade • Grow"> </a><p>A free practice workspace for Deriv Volatility markets, with honest statistics and built-in limits.</p></div>
+<div><h4>Product</h4><ul><li><a href="terminal.html">Trading workspace</a></li><li><a href="bot-studio.html">Bot Studio</a></li><li><a href="indicators.html">Tools &amp; bots</a></li><li><a href="index.html#get-started">Get started</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="learn.html">Interactive lessons</a></li><li><a href="blog.html">Blog and guides</a></li><li><a href="risk.html">Risk disclosure</a></li><li><a href="security.html">Security and privacy</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="contact.html">Contact</a></li></ul><div data-socials-col hidden style="margin-top:18px"><h4>Follow</h4><ul data-socials></ul></div></div>
+</div>
+<div class="legal">
+<span><b>Risk warning:</b> Trading binary options and digit contracts carries a high risk of losing all the money you stake. Outcomes of Volatility index digits are random and no tool, signal or indicator can guarantee a result. Past performance does not indicate future results.</span>
+<span>NeuroTrade is an independent website run by a Deriv Affiliate, in partnership with Deriv. Some links on this site are referral links to Deriv and TradingView, and we may earn a commission if you open an account through them, at no extra cost to you. Deriv products may not be available in your country, so check Deriv's terms before you sign up.</span>
+<span class="deriv-disc">The products offered on the Deriv website are complex derivative products that carry a significant risk of potential loss. CFDs are complex instruments with a high risk of losing money rapidly due to leverage. You should consider whether you understand how these products work and whether you can afford to take the high risk of losing your money.</span>
+<span>© <span data-year>2026</span> NeuroTrade. Trading workspace uses simulation only; no real-money trading is enabled.</span>
+</div>
+</div></footer>
+<script src="config.js"></script>
+<script src="site.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const KEY = 'tradevanta.lessons.v1';
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { done = {}; }
+  const saveDone = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch { /* ignore */ } };
+  function paintProgress() {
+    ['digits', 'edge', 'streaks'].forEach(k => { const b = $('done-' + k); if (b) { b.textContent = done[k] ? 'Completed' : 'Not completed'; b.classList.toggle('ok', !!done[k]); } });
+    const n = ['digits', 'edge', 'streaks'].filter(k => done[k]).length;
+    document.querySelectorAll('#prog i').forEach((el, i) => el.classList.toggle('on', i < n));
+    $('progText').textContent = `${n} of 3 lessons completed`;
+  }
+  document.querySelectorAll('.quiz').forEach(q => {
+    q.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
+      const ok = btn.dataset.ok === '1', fb = q.querySelector('.fb');
+      q.querySelectorAll('button').forEach(b => b.classList.remove('good', 'bad'));
+      btn.classList.add(ok ? 'good' : 'bad');
+      fb.textContent = ok ? q.dataset.good : q.dataset.bad;
+      if (ok) { done[q.dataset.lesson] = true; saveDone(); paintProgress(); }
+    }));
+  });
+
+  /* Lesson 1: the last digit */
+  const price = $('l1price');
+  function paintDigits() {
+    const raw = (price.value || '').trim();
+    const m = raw.match(/^(.*?)(\d)$/);
+    const out = $('l1digits'); out.innerHTML = '';
+    if (!m) { out.textContent = 'Type a price that ends in a digit.'; return; }
+    [...m[1]].forEach(ch => { const s = document.createElement('span'); s.textContent = ch; out.appendChild(s); });
+    const h = document.createElement('span'); h.className = 'hit'; h.textContent = m[2]; out.appendChild(h);
+    $('l1explain').textContent = `The last digit is ${m[2]}. ${Number(m[2]) % 2 === 0 ? 'It is even' : 'It is odd'}, ${Number(m[2]) > 4 ? 'over 4' : 'not over 4'} and ${Number(m[2]) < 5 ? 'under 5' : 'not under 5'}.`;
+  }
+  price.addEventListener('input', paintDigits); paintDigits();
+  $('l1roll').addEventListener('click', () => {
+    const box = $('l1chips'); box.innerHTML = '';
+    const base = 1000 + Math.random() * 8000; let p = base;
+    for (let i = 0; i < 20; i++) { p += (Math.random() - .5) * 2; const d = p.toFixed(2).slice(-1); const s = document.createElement('span'); s.textContent = d; s.title = p.toFixed(2); box.appendChild(s); }
+    const counts = Array(10).fill(0); [...box.children].forEach(c => counts[Number(c.textContent)]++);
+    $('l1note').textContent = `Out of 20 ticks, the most common digit appeared ${Math.max(...counts)} times and ${counts.filter(c => c === 0).length} digits did not appear at all. With a fair spread you would expect each digit about twice. Small samples look uneven all the time.`;
+  });
+
+  /* Lesson 2: house edge */
+  const RET = 0.95;
+  function pOf(kind, b) { return kind === 'over' ? (9 - b) / 10 : kind === 'under' ? b / 10 : kind === 'even' ? .5 : kind === 'matches' ? .1 : .9; }
+  function paintEdge() {
+    const kind = $('l2kind').value; let b = Number($('l2b').value);
+    if (kind === 'over' && b > 8) b = 8; if (kind === 'under' && b < 1) b = 1;
+    $('l2b').closest('label').style.opacity = (kind === 'over' || kind === 'under') ? 1 : .4;
+    const stake = Math.max(0.35, Number($('l2stake').value) || 1), n = Math.max(1, Math.min(10000, Number($('l2n').value) || 100));
+    const p = pOf(kind, b), pay = stake * RET / p;
+    $('l2p').textContent = (p * 100).toFixed(0) + '%';
+    $('l2pay').textContent = '$' + pay.toFixed(2);
+    $('l2fair').textContent = '$' + (stake / p).toFixed(2);
+    const exp = n * stake * (RET - 1);
+    $('l2exp').textContent = '−$' + Math.abs(exp).toFixed(2);
+    $('l2staked').textContent = '$' + (n * stake).toFixed(2);
+    $('l2bar').style.width = (RET * 100) + '%';
+  }
+  ['l2kind', 'l2b', 'l2stake', 'l2n'].forEach(id => $(id).addEventListener('input', paintEdge)); paintEdge();
+
+  /* Lesson 3: streaks */
+  $('l3run').addEventListener('click', () => {
+    const N = Number($('l3n').value), TOTAL = 20000, ds = Array.from({ length: TOTAL }, () => Math.floor(Math.random() * 10));
+    let cases = 0, cont = 0, allEven = 0;
+    ds.forEach(d => { if (d % 2 === 0) allEven++; });
+    for (let i = N; i < TOTAL; i++) {
+      const par = ds[i - 1] % 2; let ok = true;
+      for (let k = 2; k <= N; k++) if (ds[i - k] % 2 !== par) { ok = false; break; }
+      if (ok) { cases++; if (ds[i] % 2 === par) cont++; }
+    }
+    const pc = cases ? cont / cases * 100 : 0, overall = 50;
+    $('l3cases').textContent = cases.toLocaleString();
+    $('l3pct').textContent = pc.toFixed(1) + '%';
+    $('l3base').textContent = (allEven / TOTAL * 100).toFixed(1) + '%';
+    $('l3b1').style.width = pc + '%'; $('l3b1v').textContent = pc.toFixed(1) + '%';
+    $('l3b2').style.width = (100 - pc) + '%'; $('l3b2v').textContent = (100 - pc).toFixed(1) + '%';
+    $('l3text').textContent = `After ${N} even digits or ${N} odd digits in a row, the next digit continued the streak ${pc.toFixed(1)}% of the time (${cases.toLocaleString()} cases). That is about the same as a coin flip, so the streak told us nothing. Run it again: the number moves a little, but it stays near 50%.`;
+  });
+  paintProgress();
+})();
+</script><script src="hub.js"></script></body></html>

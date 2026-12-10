@@ -1,0 +1,29 @@
+/* Cashier bar: practice (virtual) KES balance. No real money moves. */
+.cashier-bar{display:flex;align-items:center;gap:12px;min-height:38px;padding:4px 20px;background:#e8faf3;border-bottom:1px solid #bfe6d5;color:#12352a;font:600 13px/1.2 var(--font,Arial,sans-serif)}
+.cashier-bar .cb-methods{display:flex;gap:6px;align-items:center}
+.cashier-bar .cb-chip{height:18px;padding:0 6px;border-radius:3px;font:800 9px/18px Arial,sans-serif;color:#fff;background:#0b6fb5;letter-spacing:.3px}
+.cashier-bar .cb-chip.card{background:#7a7f87}
+.cashier-bar .cb-phone{color:#0b8bd0;display:inline-flex}
+.cashier-bar .cb-title{display:inline-flex;align-items:center;gap:6px}
+.cashier-bar .cb-spacer{flex:1}
+.cashier-bar .cb-deposit{border:0;border-radius:999px;background:#7c3aed;color:#fff;font:700 11px/1 Arial,sans-serif;padding:7px 13px;cursor:pointer}
+.cashier-bar .cb-deposit:hover{background:#6d28d9}
+.cashier-bar .cb-bal{display:inline-flex;align-items:center;gap:7px;border:0;background:none;cursor:pointer;color:#1d8a9c;font:700 14px Arial,sans-serif;padding:0}
+.cashier-bar .cb-flag{width:20px;height:20px;border-radius:50%;background:linear-gradient(180deg,#b22234 0 14%,#fff 14% 28%,#b22234 28% 42%,#fff 42% 56%,#b22234 56% 70%,#fff 70% 84%,#b22234 84%);position:relative;overflow:hidden;box-shadow:0 0 0 1px #0002}
+.cashier-bar .cb-flag:after{content:"";position:absolute;left:0;top:0;width:55%;height:55%;background:#3c3b6e}
+.cashier-bar .cb-menu{position:relative}
+.cashier-bar .cb-pop{position:absolute;right:0;top:30px;min-width:190px;background:#fff;border:1px solid #cfe5dc;border-radius:8px;box-shadow:0 8px 24px #0002;padding:6px;z-index:60;display:none}
+.cashier-bar .cb-pop.open{display:block}
+.cashier-bar .cb-pop button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:6px;font:600 12px Arial,sans-serif;color:#12352a;cursor:pointer}
+.cashier-bar .cb-pop button:hover{background:#eaf7f1}
+.cb-modal{position:fixed;inset:0;background:#0007;display:none;align-items:center;justify-content:center;z-index:200;padding:16px}
+.cb-modal.open{display:flex}
+.cb-card{background:#fff;color:#12352a;border-radius:12px;padding:20px;width:min(380px,100%);font-family:Arial,sans-serif}
+.cb-card h3{margin:0 0 4px;font-size:17px}.cb-card p{margin:0 0 12px;font-size:12px;color:#4b6358}
+.cb-amts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.cb-amts button{flex:1;min-width:70px;padding:9px;border:1px solid #bfe6d5;border-radius:8px;background:#f3fcf8;font-weight:700;cursor:pointer}
+.cb-card input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #bfe6d5;border-radius:8px;font-size:15px;margin-bottom:12px}
+.cb-row{display:flex;gap:8px;justify-content:flex-end}
+.cb-row button{padding:9px 16px;border-radius:8px;border:0;font-weight:700;cursor:pointer}
+.cb-ok{background:#7c3aed;color:#fff}.cb-cancel{background:#e5e7eb}
+@media(max-width:650px){.cashier-bar{padding:4px 10px;gap:8px}.cashier-bar .cb-methods{display:none}}

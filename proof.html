@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Proof Cards</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="app.css">
+<style>.pc{margin-top:14px}.pc h3{margin:0;color:#0a2540;font-size:17px}.pc .fam{font-size:12px;color:#52627f}.verdict{display:inline-block;margin:8px 0;padding:5px 12px;border-radius:99px;font-weight:800;font-size:13px}
+.v-ok{background:#e1f6ec;color:#0a5a3d}.v-hot{background:#fff1cc;color:#7a4a00}.v-cold{background:#fde3e6;color:#9b1c2e}.v-few{background:#e8eef6;color:#33475f}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;font-size:12px;color:#33475f;margin:8px 0}.kp b{display:block;font-size:16px;color:#10233a}
+.pc canvas{width:100%;height:160px;background:#f6f9fd;border-radius:8px;border:1px solid #e1e8f0}.lg{font-size:11px;color:#33475f;margin-top:4px}.lg span{display:inline-block;margin-right:12px}</style><link rel="stylesheet" href="hub.css"><link rel="stylesheet" href="contrast-fix.css"></head>
+<body class="tool"><h1>Proof Cards</h1><p class="sub">Every strategy's tracked paper record, judged against pure chance. A big win rate on a few trades proves nothing, so each card says how much luck could explain.</p>
+<div id="list"></div>
+<script>
+const KEY='tradevanta.results.v1',RET=.95,$=id=>document.getElementById(id);let last='';
+const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')||{sources:{}}}catch{return{sources:{}}}};
+const wilson=(w,n)=>{if(!n)return[0,0];const z=1.96,p=w/n,d=1+z*z/n,c=p+z*z/(2*n),a=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n));return[(c-a)/d*100,(c+a)/d*100]};
+function fan(s){const n=s.n,pa=s.sumP/n,st=s.stake/n,N=Math.min(n,2000),K=200,keep=Math.min(240,N),sims=[];
+ for(let k=0;k<K;k++){let c=0;const a=[];for(let i=0;i<N;i++){c+=Math.random()<pa?st*(RET/pa-1):-st;if(i>=N-keep)a.push(c)}sims.push(a)}
+ const band=[];for(let i=0;i<keep;i++){const col=sims.map(a=>a[i]).sort((x,y)=>x-y);band.push([col[Math.floor(K*.05)],col[Math.floor(K*.5)],col[Math.floor(K*.95)]])}return band}
+function draw(cv,s){const b=fan(s),eq=s.equity.slice(-b.length),W=cv.width=cv.clientWidth*2,H=cv.height=cv.clientHeight*2,c=cv.getContext('2d');
+ const all=[...b.flat(),...eq],lo=Math.min(...all,0),hi=Math.max(...all,0),r=(hi-lo)||1,X=i=>10+i/(Math.max(b.length-1,1))*(W-20),Y=v=>H-14-(v-lo)/r*(H-28);
+ c.strokeStyle='#cfd8e3';c.lineWidth=2;c.beginPath();c.moveTo(0,Y(0));c.lineTo(W,Y(0));c.stroke();
+ c.fillStyle='#b9d4f8aa';c.beginPath();b.forEach((q,i)=>i?c.lineTo(X(i),Y(q[2])):c.moveTo(X(i),Y(q[2])));for(let i=b.length-1;i>=0;i--)c.lineTo(X(i),Y(b[i][0]));c.closePath();c.fill();
+ c.strokeStyle='#7f93ad';c.lineWidth=2;c.beginPath();b.forEach((q,i)=>i?c.lineTo(X(i),Y(q[1])):c.moveTo(X(i),Y(q[1])));c.stroke();
+ c.strokeStyle='#d6334a';c.lineWidth=4;c.beginPath();eq.forEach((v,i)=>{const x=10+i/(Math.max(eq.length-1,1))*(W-20);i?c.lineTo(x,Y(v)):c.moveTo(x,Y(v))});c.stroke()}
+function card(id,s){const n=s.n,wr=s.wins/n*100,pa=s.sumP/n,be=pa/RET*100,[lo,hi]=wilson(s.wins,n),z=(s.wins-s.sumP)/Math.sqrt(s.sumVar||1);
+ let v=['v-few','Too few trades to judge luck (30+ needed)'];if(n>=30)v=z>1.64?['v-hot','Unusually lucky: likely partly chance, so do not trust it yet']:z<-1.64?['v-cold','Unusually unlucky: compare with the odds before judging']:['v-ok','Within normal luck: result is what chance alone produces'];
+ const pl=s.pnl;return`<div class="card pc" data-id="${id}"><h3>${s.label}</h3><div class="fam">${s.family||''}</div><span class="verdict ${v[0]}">${v[1]}</span>
+ <div class="kp"><div><b>${n}</b>trades</div><div><b>${wr.toFixed(1)}%</b>win rate</div><div><b>${lo.toFixed(0)}–${hi.toFixed(0)}%</b>95% range</div><div><b>${be.toFixed(1)}%</b>needed to break even</div><div><b style="color:${pl>=0?'#0a5a3d':'#9b1c2e'}">${pl>=0?'+':''}${pl.toFixed(2)}</b>virtual profit (USD)</div><div><b>${s.maxLose||0}</b>longest losing run</div></div>
+ <canvas></canvas><div class="lg"><span style="color:#d6334a">▬ this strategy</span><span style="color:#7f93ad">▬ typical random bot</span><span style="color:#6a9de0">■ 90% of 200 random bots</span></div>
+ <p class="note">A strategy only beats chance if its red line spends time outside the blue band. Break-even win rate uses the 95% average return.</p><button class="btn alt" data-copy="${id}">Copy summary</button></div>`}
+function render(){const db=read(),src=Object.entries(db.sources||{}).filter(([,s])=>s.n>0).sort((a,b)=>b[1].n-a[1].n),sig=JSON.stringify(src.map(([k,s])=>[k,s.n]));if(sig===last)return;last=sig;
+ if(!src.length){$('list').innerHTML='<div class="card pc"><p class="note">No paper trades yet. Run a bot, Pro AI or Bulk Trader and its Proof Card will appear here.</p></div>';return}
+ $('list').innerHTML=src.map(([k,s])=>card(k,s)).join('');document.querySelectorAll('.pc').forEach(el=>draw(el.querySelector('canvas'),db.sources[el.dataset.id]))}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const s=read().sources[b.dataset.copy],n=s.n,t=`${s.label}: ${n} paper trades, ${(s.wins/n*100).toFixed(1)}% win rate (break-even ${(s.sumP/n/RET*100).toFixed(1)}%), virtual P/L ${s.pnl.toFixed(2)} USD. Paper trading only. Tracked on NeuroTrade.`;navigator.clipboard?.writeText(t);b.textContent='Copied'});
+render();setInterval(render,2000);addEventListener('storage',()=>{last='';render()});
+</script></body></html>
